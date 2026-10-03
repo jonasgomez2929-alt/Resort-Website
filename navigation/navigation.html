@@ -1,0 +1,59 @@
+<!-- ============================== HEADER ============================== -->
+  <div class="nav-wrap">
+    <a href="#hero" class="logo" aria-label="Gastadores Mountain Resort — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="#DA9A5E" stroke-width="1"/>
+          <path d="M6 27L15 13L20 20L24 14L34 27" stroke="#EFEAE0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+          <circle cx="27" cy="11" r="3" fill="#DA9A5E"/>
+        </svg>
+      </span>
+      <span class="logo-text">Gastadores<small>Mountain Resort</small></span>
+    </a>
+                                                    
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link" href="../main-page.html">Home</a>
+      <ul>
+        <li>
+          <button class="nav-link" id="accommodationTrigger" aria-haspopup="true" aria-expanded="false">
+            Accommodation <span class="caret"></span>
+          </button>
+          <div class="dropdown" id="accommodationMenu" role="menu">
+            <a href="../Header/rooms.html">Rooms</a>
+            <a href="../Header/places-to-stay.html">Place to Stay</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="amenities.html">Amenities</a></li>
+        <li><a class="nav-link" href="activites.html">Activities</a></li>
+        <li><a class="nav-link" href="Celebrations.html">Celebrations</a></li>
+        <li><a class="nav-link" href="Experience.html">Experience</a></li>
+        <li><a class="nav-link" href="location.html">Location</a></li>
+      </ul>
+    </nav>
+
+    <a href="../book.html" class="book-now">Book Now</a>
+  </div>
+
+  <!-- ==========================================================================
+       <!-- [ADDED] MOBILE NAVIGATION DRAWER & OVERLAY HTML STRUCTURE
+       ========================================================================== -->
+  <!-- [ADDED] Background backdrop screen -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- [ADDED] White slide-in drawer container -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="close-drawer" id="closeDrawer" aria-label="Close menu">&times;</button>
+    <nav class="mobile-drawer-nav">
+      <a href="../main-page.html">Home</a>
+      <a href="rooms.html">Accommodations</a>
+      <a href="places-to-stay.html">Place to Stay</a>
+      <a href="amenities.html">Amenities</a>
+      <a href="activites.html">Activities</a>
+      <a href="Celebrations.html">Celebrations</a>
+      <a href="Experience.html">Experience</a>
+      <a href="Location.html">Location</a>
+    </nav>
+  </div>

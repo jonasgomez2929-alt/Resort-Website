@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place to Stay — Gastadores Mountain Resort</title>
+<link rel="stylesheet" href="../navigation/navigation.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     GASTADORES MOUNTAIN RESORT — PLACE TO STAY PAGE
+     Same tokens as the rest of the site, but deliberately the
+     lightest page: one simple grid, no dense data, no zig-zag.
+     ============================================================ */
+  :root{
+    --pine-950:#131F19;
+    --pine-800:#1F3327;
+    --pine-700:#2A4534;
+    --bark-700:#6B4A34;
+    --bark-500:#8A6349;
+    --fog-100:#EFEAE0;
+    --fog-50:#F6F3EC;
+    --amber-500:#C97D3E;
+    --amber-400:#DA9A5E;
+    --moss-400:#8FA07B;
+    --moss-300:#AFBD9F;
+    --ink-900:#1B1B16;
+    --line: rgba(27,27,22,0.14);
+    --line-light: rgba(239,234,224,0.22);
+    --radius-organic: 6px 22px 6px 22px;
+    --shadow-soft: 0 18px 40px -20px rgba(19,31,25,0.45);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--fog-50); color:var(--ink-900);
+    font-family:'Work Sans', sans-serif; font-weight:400; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif; margin:0; font-weight:600;
+    letter-spacing:-0.01em; color:var(--pine-950);
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.16em; text-transform:uppercase; color:var(--amber-500);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:0.001ms !important;}
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--amber-500); outline-offset:3px;
+  }
+
+  /* ---------- placeholder / media-slot system (same as rest of site) ---------- */
+  .placeholder{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:
+      linear-gradient(135deg, rgba(143,160,123,0.16) 25%, transparent 25%) -10px 0/20px 20px,
+      linear-gradient(315deg, rgba(143,160,123,0.16) 25%, transparent 25%) -10px 0/20px 20px,
+      var(--fog-100);
+    border:1.5px dashed var(--moss-400); border-radius:10px;
+    color:var(--pine-700); text-align:center; overflow:hidden;
+  }
+  .placeholder .ph-inner{display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px;}
+  .placeholder svg{opacity:0.55;}
+  .placeholder .ph-label{
+    font-family:'Space Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.06em; text-transform:uppercase; max-width:220px;
+  }
+  .placeholder .real-img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  }
+
+  /* ============================== HEADER (identical to rest of site) ============================== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(19,31,25,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-light);
+  }
+  .nav-wrap{
+    max-width:1400px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px; gap:24px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; color:var(--fog-100); flex-shrink:0;}
+  .logo-mark{width:40px; height:40px; display:flex; align-items:center; justify-content:center;}
+  .logo-text{font-family:'Fraunces', serif; font-size:1.05rem; color:var(--fog-100); line-height:1.15;}
+  .logo-text small{
+    display:block; font-family:'Space Mono', monospace; font-size:0.6rem;
+    letter-spacing:0.18em; color:var(--moss-300); text-transform:uppercase; margin-top:2px;
+  }
+  nav.main-nav{flex:1; display:flex; justify-content:center;}
+  nav.main-nav > ul{display:flex; align-items:center; gap:6px;}
+  nav.main-nav > ul > li{position:relative;}
+  .nav-link{
+    display:flex; align-items:center; gap:5px;
+    padding:10px 14px; font-size:0.86rem; font-weight:500;
+    color:var(--fog-100); border-radius:5px; border:none; background:none; white-space:nowrap;
+  }
+  .nav-link:hover, .nav-link[aria-expanded="true"], .nav-link.is-active{color:var(--amber-400);}
+  .caret{
+    width:8px; height:8px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg); margin-top:-3px; transition:transform .2s ease;
+  }
+  .nav-link[aria-expanded="true"] .caret{transform:rotate(225deg); margin-top:3px;}
+  .dropdown{
+    position:absolute; top:calc(100% + 10px); left:50%;
+    transform:translateX(-50%) translateY(-6px);
+    min-width:190px; background:var(--fog-50);
+    border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow-soft);
+    padding:8px; opacity:0; visibility:hidden;
+    transition:opacity .18s ease, transform .18s ease, visibility .18s;
+  }
+  .dropdown.open{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+  .dropdown a{display:block; padding:10px 12px; font-size:0.85rem; color:var(--ink-900); border-radius:5px;}
+  .dropdown a.is-active{color:var(--amber-500); font-weight:600;}
+  .dropdown a:hover{background:var(--fog-100); color:var(--bark-700);}
+  .book-now{
+    flex-shrink:0; background:var(--amber-500); color:var(--fog-50);
+    padding:11px 22px; border-radius:var(--radius-organic);
+    font-size:0.85rem; font-weight:600; letter-spacing:0.02em;
+    border:none; transition:background .2s ease, transform .2s ease;
+  }
+  .book-now:hover{background:var(--amber-400); transform:translateY(-1px);}
+  .menu-toggle{
+    display:none; background:none; border:none; color:var(--fog-100);
+    width:34px; height:34px; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  }
+  .menu-toggle span{width:22px; height:2px; background:currentColor; display:block;}
+  @media (max-width:1080px){
+    nav.main-nav{display:none;}
+    .menu-toggle{display:flex;}
+    .book-now{padding:9px 16px; font-size:0.78rem;}
+    nav.main-nav.mobile-open{
+      display:flex; position:fixed; inset:70px 0 0 0; background:var(--pine-950);
+      flex-direction:column; padding:20px; overflow-y:auto;
+    }
+    nav.main-nav.mobile-open > ul{flex-direction:column; align-items:stretch; gap:2px; width:100%;}
+    nav.main-nav.mobile-open .nav-link{width:100%; justify-content:space-between; padding:16px 10px; font-size:1rem;}
+    nav.main-nav.mobile-open .dropdown{
+      position:static; transform:none; width:100%; box-shadow:none;
+      max-height:0; opacity:1; visibility:visible; overflow:hidden; padding:0;
+      transition:max-height .25s ease;
+    }
+    nav.main-nav.mobile-open .dropdown.open{max-height:200px; padding:8px;}
+  }
+
+  /* ============================== PAGE HERO — simple, centered ============================== */
+  section{position:relative;}
+  .page-hero{
+    height:46vh; min-height:340px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background:linear-gradient(180deg, rgba(19,31,25,0.42), rgba(19,31,25,0.82)), var(--pine-950);
+    color:var(--fog-100); overflow:hidden;
+  }
+  .page-hero-media{position:absolute; inset:0; z-index:0;}
+  .page-hero-media .placeholder{position:absolute; inset:0; border-radius:0; border-width:0;}
+  .page-hero-content{position:relative; z-index:2; max-width:640px; margin:0 auto; padding:90px 32px 0;}
+  .breadcrumb{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--fog-100); opacity:0.72; margin-bottom:16px;
+  }
+  .breadcrumb .sep{opacity:0.5;}
+  .breadcrumb a:hover{color:var(--amber-400);}
+  .page-hero h1{font-size:clamp(2.1rem, 4.6vw, 3.1rem); color:var(--fog-100); line-height:1.1;}
+  .page-hero p{margin-top:14px; color:var(--fog-100); opacity:0.82; font-size:1.02rem;}
+
+  /* ============================== SIMPLE STAY GRID ============================== */
+  .stay-grid-section{padding:80px 0;}
+  .stay-grid-section .inner{max-width:1200px; margin:0 auto; padding:0 32px;}
+  .stay-grid-section .section-head{max-width:560px; margin:0 auto 52px; text-align:center;}
+  .stay-grid-section .section-head h2{font-size:clamp(1.7rem, 3vw, 2.2rem); margin-top:12px;}
+  .stay-grid-section .section-head p{margin-top:12px; color:#4a4a3f; font-size:0.95rem;}
+
+  .stay-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:28px;
+  }
+  @media (max-width:760px){ .stay-grid{grid-template-columns:1fr;} }
+
+  .stay-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-organic);
+    overflow:hidden; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .stay-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-soft);}
+  .stay-card .placeholder{height:230px; border-radius:0; border-width:0 0 1.5px 0;}
+  .stay-card-body{padding:24px;}
+  .stay-card-body h3{font-size:1.2rem;}
+  .stay-card-body p{margin-top:10px; font-size:0.9rem; color:#4a4a3f;}
+  .stay-card-body .view-link{
+    display:inline-flex; align-items:center; gap:7px; margin-top:16px;
+    font-size:0.83rem; font-weight:600; color:var(--amber-500);
+  }
+  .stay-card-body .view-link:hover{color:var(--amber-400);}
+  .stay-card-body .view-link svg{transition:transform .2s ease;}
+  .stay-card-body .view-link:hover svg{transform:translateX(3px);}
+
+  /* ============================== SIMPLE FEATURE STRIP ============================== */
+  .simple-features{background:var(--fog-100); padding:60px 0;}
+  .simple-features .inner{
+    max-width:1200px; margin:0 auto; padding:0 32px;
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; text-align:center;
+  }
+  @media (max-width:760px){ .simple-features .inner{grid-template-columns:1fr;} }
+  .simple-features .feature svg{color:var(--amber-500); margin-bottom:14px;}
+  .simple-features .feature h4{font-size:1.02rem; font-family:'Fraunces', serif; font-weight:600;}
+  .simple-features .feature p{margin-top:8px; font-size:0.86rem; color:#4a4a3f;}
+
+  /* ============================== CTA BAND (matches rooms.html) ============================== */
+  .stay-cta{
+    margin:80px 32px; padding:52px 44px;
+    background:var(--pine-950); color:var(--fog-100);
+    border-radius:var(--radius-organic);
+    display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;
+    max-width:1336px; margin-left:auto; margin-right:auto;
+  }
+  .stay-cta h3{color:var(--fog-100); font-size:clamp(1.4rem, 2.6vw, 2rem); max-width:20ch;}
+  .stay-cta p{margin-top:10px; opacity:0.78; max-width:44ch; font-size:0.92rem;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:var(--radius-organic);
+    font-size:0.82rem; font-weight:600; border:none;
+    background:var(--amber-500); color:var(--fog-50);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover{background:var(--amber-400); transform:translateY(-1px);}
+
+  /* ============================== FOOTER (identical to rest of site) ============================== */
+  footer{background:var(--bark-700); color:var(--fog-100); padding:80px 0 28px;}
+  .footer-inner{
+    max-width:1400px; margin:0 auto; padding:0 32px;
+    display:grid; grid-template-columns:1.3fr 1fr 1fr 1.2fr; gap:44px;
+  }
+  @media (max-width:880px){ .footer-inner{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .footer-inner{grid-template-columns:1fr;} }
+  .footer-brand .logo-text{color:var(--fog-100);}
+  .footer-brand p{margin-top:16px; opacity:0.8; font-size:0.9rem; max-width:32ch;}
+  .footer-social{display:flex; gap:12px; margin-top:20px;}
+  .footer-social a{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line-light);
+    display:flex; align-items:center; justify-content:center; transition:background .2s ease;
+  }
+  .footer-social a:hover{background:rgba(239,234,224,0.14);}
+  .footer-col h4{
+    font-family:'Space Mono', monospace; font-size:0.7rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--amber-400); font-weight:700; margin-bottom:18px;
+  }
+  .footer-col ul{display:flex; flex-direction:column; gap:11px;}
+  .footer-col a{font-size:0.9rem; opacity:0.85;}
+  .footer-col a:hover{opacity:1; color:var(--amber-400);}
+  .footer-newsletter p{font-size:0.88rem; opacity:0.82; margin-bottom:16px;}
+  .newsletter-form{display:flex; border-radius:var(--radius-organic); overflow:hidden; border:1px solid var(--line-light);}
+  .newsletter-form input{
+    flex:1; border:none; background:rgba(239,234,224,0.08);
+    padding:12px 14px; color:var(--fog-100); font-size:0.86rem;
+  }
+  .newsletter-form input::placeholder{color:rgba(239,234,224,0.5);}
+  .newsletter-form button{border:none; background:var(--amber-500); color:var(--fog-50); padding:0 20px; font-size:0.82rem; font-weight:600;}
+  .newsletter-form button:hover{background:var(--amber-400);}
+  .footer-bottom{
+    max-width:1400px; margin:56px auto 0; padding:22px 32px 0; border-top:1px solid var(--line-light);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.04em; opacity:0.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header>
+    <div id="navigation"></div>
+</header>
+
+<!-- ============================== PAGE HERO — simple, centered ============================== -->
+<section class="page-hero">
+  <div class="page-hero-media">
+    <div class="placeholder">
+      <div class="ph-inner">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+        <span class="ph-label">Place to stay page banner photo</span>
+      </div>
+      <img class="real-img" src="/place/Pool Ideas & Inspiration Gallery _ Parrot Bay Pools NC.jpg1" alt="Gastadores Mountain Resort grounds" onerror="this.remove()">
+    </div>
+  </div>
+  <div class="page-hero-content">
+    <h1>More than a room — a whole property to enjoy.</h1>
+    <p>Here's a look at the spots around Gastadores where guests spend their time, from the pool to the fire pit.</p>
+  </div>
+</section>
+
+<!-- ============================== SIMPLE STAY GRID ============================== -->
+<section class="stay-grid-section">
+  <div class="inner">
+    <div class="section-head">
+      <p class="eyebrow">Around the property</p>
+      <h2>A few places you'll find yourself at Gastadores.</h2>
+      <p>All of these are open to every guest, no matter which room you're staying in.</p>
+    </div>
+
+    <div class="stay-grid">
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Swimming Pool photo</span>
+          </div>
+          <img class="real-img" src="/place/Rishikesh Ganges Resort_ A Haven for Adventure Seekers.jpg2" alt="Swimming Pool" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Swimming Pool</h3>
+          <p>An open-air pool facing the ridgeline — quiet in the morning, lively by afternoon.</p>
+          <a href="pool.html" class="view-link">Learn more
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Viewing Deck photo</span>
+          </div>
+          <img class="real-img" src="/place/342695852907228417.jpg3" alt="Viewing Deck" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Viewing Deck</h3>
+          <p>Raised above the tree line, this is the spot for sunrise coffee or a sunset with nowhere else in view.</p>
+          <a href="views.html" class="view-link">Learn more
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Fire Pit photo</span>
+          </div>
+          <img class="real-img" src="/place/Bedroom.jpg4" alt="Fire Pit" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Bed Rooms</h3>
+          <p>Where most evenings end — a cozy bedrooms filled with comfort and tranquility.</p>
+        </div>
+      </article>
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Garden Lounge photo</span>
+          </div>
+          <img class="real-img" src="/place/beautiful garden.jpg5" alt="Garden Lounge" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Garden Lounge</h3>
+          <p>A shaded, plant-lined nook for reading or resting between the trail and the pool.</p>
+        </div>
+      </article>
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Dining Pavilion photo</span>
+          </div>
+          <img class="real-img" src="/place/571253533959690223.jpg6" alt="Dining Pavilion" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Dining Pavilion</h3>
+          <p>An open-sided hall where meals are shared at long tables, timed to the light outside.</p>
+        </div>
+      </article>
+
+      <article class="stay-card">
+        <div class="placeholder">
+          <div class="ph-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="ph-label">Games Lawn photo</span>
+          </div>
+          <img class="real-img" src="/place/Family-Friendly Dara Oaks Home with Private Hot Tub and BBQ on the Deck by RedAwning (1).jpg7" alt="Games Lawn" onerror="this.remove()">
+        </div>
+        <div class="stay-card-body">
+          <h3>Games Lawn</h3>
+          <p>An open grass area for lawn games and family time, right between the cabins and the pool.</p>
+          <a href="games.html" class="view-link">Learn more
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SIMPLE FEATURE STRIP ============================== -->
+<section class="simple-features">
+  <div class="inner">
+    <div class="feature">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      <h4>Open to every guest</h4>
+      <p>Every spot on this page is included in your stay, no matter which room you book.</p>
+    </div>
+    <div class="feature">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v4M16 3v4M3 9h18M4 5h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+      <h4>A short walk apart</h4>
+      <p>The pool, the pavilion, the deck, and the fire pit all sit within a few minutes of each other.</p>
+    </div>
+    <div class="feature">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
+      <h4>Something for every hour</h4>
+      <p>Morning coffee on the deck, afternoon in the pool, evening by the fire — the day plans itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CTA BAND ============================== -->
+<div class="stay-cta">
+  <div>
+    <h3>Ready to pick where you'll sleep?</h3>
+    <p>Now that you've seen the grounds, take a look at the rooms available for your stay.</p>
+  </div>
+  <a href="/Header/rooms.html" class="btn-primary">Browse Rooms <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<!-- ============================== FOOTER ============================== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="color:var(--fog-100);">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="#DA9A5E" stroke-width="1"/>
+            <path d="M6 27L15 13L20 20L24 14L34 27" stroke="#EFEAE0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+            <circle cx="27" cy="11" r="3" fill="#DA9A5E"/>
+          </svg>
+        </span>
+        <span class="logo-text">Gastadores<small>Mountain Resort</small></span>
+      </a>
+      <p>Sitio mabaang, Barangay Bamban, Gastadores Resort, Philippines</p>
+      <div class="footer-social">
+        <a href="https://facebook.com/gastadoresresort" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>
+        </a>
+        <a href="mailto:stay@gastadoresresort.com" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+      </div>
+      <p style="margin-top:18px; font-size:0.85rem;">+63 923 456 7890</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="index.html#reserve">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="/policies.html#faq">FAQs</a></li>
+        <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+        <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Stay in touch</h4>
+      <p>Get seasonal offers and mountain updates in your inbox.</p>
+      <form class="newsletter-form" aria-label="Newsletter signup">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Gastadores Mountain Resort. All rights reserved.</span>
+    <span>Designed for slow mornings and mountain air.</span>
+  </div>
+</footer>
+
+<script src="../navigation/navigation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQs, Terms & Privacy | Gastadores Mountain Resort</title>
+
+    <link rel="stylesheet" href="policies.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+   GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f1e8;
+    color: #10231c;
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   HEADER  (ported from main-page.css)
+   Selectors are scoped to `header` / drawer so they
+   don't clash with the footer logo or page styles.
+========================================= */
+
+:root {
+    --pine-950: #131F19;
+    --pine-700: #2A4534;
+    --fog-100: #EFEAE0;
+    --fog-50: #F6F3EC;
+    --amber-500: #C97D3E;
+    --amber-400: #DA9A5E;
+    --moss-300: #AFBD9F;
+    --ink-900: #1B1B16;
+    --line: rgba(27,27,22,0.14);
+    --line-light: rgba(239,234,224,0.22);
+    --radius-organic: 6px 22px 6px 22px;
+    --shadow-soft: 0 18px 40px -20px rgba(19,31,25,0.45);
+}
+
+header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(19,31,25,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-light);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.6;
+}
+
+header ul { list-style: none; }
+header button { font-family: inherit; cursor: pointer; }
+
+header a:focus-visible,
+header button:focus-visible,
+.mobile-drawer a:focus-visible,
+.mobile-drawer button:focus-visible {
+    outline: 2px solid var(--amber-500);
+    outline-offset: 3px;
+}
+
+.nav-wrap {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+    gap: 24px;
+}
+
+header .logo {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--fog-100);
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+header .logo-text {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--fog-100);
+    line-height: 1.15;
+}
+
+header .logo-text small {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--moss-300);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+nav.main-nav { flex: 1; display: flex; justify-content: center; }
+nav.main-nav > ul { display: flex; align-items: center; gap: 6px; }
+nav.main-nav > ul > li { position: relative; }
+
+.nav-link {
+    display: flex; align-items: center; gap: 5px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--fog-100);
+    border-radius: 5px;
+    border: none; background: none;
+    white-space: nowrap;
+}
+.nav-link:hover,
+.nav-link[aria-expanded="true"] { color: var(--amber-400); }
+
+.caret {
+    width: 8px; height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -3px;
+    transition: transform .2s ease;
+}
+.nav-link[aria-expanded="true"] .caret { transform: rotate(225deg); margin-top: 3px; }
+
+.dropdown {
+    position: absolute; top: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 190px;
+    background: var(--fog-50);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow-soft);
+    padding: 8px;
+    opacity: 0; visibility: hidden;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+.dropdown.open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.dropdown a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--ink-900);
+    border-radius: 5px;
+}
+.dropdown a:hover { background: var(--fog-100); color: #6B4A34; }
+
+.book-now {
+    flex-shrink: 1;
+    background: var(--amber-500);
+    color: var(--fog-50);
+    padding: 11px 22px;
+    border-radius: var(--radius-organic);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    transition: background .2s ease, transform .2s ease;
+}
+.book-now:hover { background: var(--amber-400); transform: translateY(-1px); }
+
+.menu-toggle {
+    display: none;
+    background: none; border: none; color: var(--fog-100);
+    width: 34px; height: 34px;
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.menu-toggle span { width: 22px; height: 2px; background: currentColor; display: block; }
+
+/* Mobile drawer + overlay (hidden on desktop) */
+.mobile-drawer { display: none; }
+
+@media (max-width: 1080px) {
+    nav.main-nav { display: none; }
+    .menu-toggle { display: flex; }
+    .book-now { padding: 9px 16px; font-size: 0.78rem; }
+
+    .mobile-drawer {
+        display: block;
+        position: fixed;
+        top: 0; right: 0;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: #ffffff;
+        z-index: 9999;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+        padding: 24px 20px;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .close-drawer {
+        float: right;
+        background: none; border: none;
+        font-size: 2rem; line-height: 1;
+        color: var(--pine-950);
+        cursor: pointer;
+    }
+
+    .mobile-drawer-nav {
+        margin-top: 50px;
+        display: flex; flex-direction: column; gap: 16px;
+    }
+    .mobile-drawer-nav a {
+        font-family: 'Work Sans', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--pine-950);
+        text-decoration: none;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .mobile-drawer-nav a:hover { color: var(--amber-500); }
+
+    .drawer-overlay {
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 9998;
+        opacity: 0; visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+}
+
+
+/* =========================================
+   FOOTER LOGO (kept from original page)
+========================================= */
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-symbol {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #d98a3d;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #d98a3d;
+    font-size: 26px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text strong {
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.logo-text span {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #aeb9ae;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.legal-hero {
+    min-height: 520px;
+
+    background:
+        linear-gradient(
+            rgba(16,35,28,0.82),
+            rgba(16,35,28,0.88)
+        ),
+        url("images/mountain.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 100px 10%;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.eyebrow,
+.section-label {
+    color: #c58b59;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 600;
+
+    margin-bottom: 25px;
+}
+
+.legal-hero h1 {
+    color: #f5f1e8;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(55px, 7vw, 100px);
+    line-height: 1.05;
+
+    margin-bottom: 30px;
+}
+
+.hero-description {
+    max-width: 600px;
+
+    color: #d9ddd6;
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+   QUICK NAVIGATION
+========================================= */
+
+.quick-navigation {
+    padding: 110px 10%;
+}
+
+.quick-navigation h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.1;
+
+    margin-bottom: 60px;
+}
+
+.policy-links {
+    border-top: 1px solid #c9c4b9;
+}
+
+.policy-link {
+    display: grid;
+
+    grid-template-columns: 100px 1fr 50px;
+
+    align-items: center;
+
+    padding: 35px 10px;
+
+    border-bottom: 1px solid #c9c4b9;
+
+    transition: 0.3s;
+}
+
+.policy-link:hover {
+    padding-left: 25px;
+    background: #ebe6db;
+}
+
+.policy-link .number {
+    color: #a77a51;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.policy-link h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.policy-link p {
+    color: #66716b;
+    font-size: 15px;
+}
+
+.arrow {
+    font-size: 28px;
+    color: #a86f3e;
+}
+
+
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
+
+.content-section {
+    padding: 120px 10%;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 70px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(45px, 5vw, 70px);
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.section-heading > p:last-child {
+    color: #657069;
+    font-size: 17px;
+    max-width: 620px;
+}
+
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq-section {
+    background: #ebe7dd;
+}
+
+.faq-list {
+    max-width: 1000px;
+}
+
+details {
+    border-top: 1px solid #bdb9ae;
+}
+
+details:last-child {
+    border-bottom: 1px solid #bdb9ae;
+}
+
+summary {
+    cursor: pointer;
+
+    list-style: none;
+
+    padding: 28px 10px;
+
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 600;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary span {
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 25px;
+    font-weight: 400;
+
+    transition: 0.3s;
+}
+
+details[open] summary span {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 50px 30px 10px;
+
+    color: #626c66;
+    max-width: 850px;
+}
+
+.faq-answer p {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   DARK TERMS SECTION
+========================================= */
+
+.dark-section {
+    background: #102c22;
+    color: #f5f1e8;
+}
+
+.light-heading h2 {
+    color: #f5f1e8;
+}
+
+.light-heading > p:last-child {
+    color: #b8c2ba;
+}
+
+.policy-content {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 0;
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+.policy-content article {
+    display: grid;
+
+    grid-template-columns: 70px 1fr;
+
+    gap: 20px;
+
+    padding: 40px 25px 40px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.policy-content article:nth-child(odd) {
+    border-right: 1px solid rgba(255,255,255,0.18);
+    padding-right: 40px;
+}
+
+.policy-content article:nth-child(even) {
+    padding-left: 40px;
+}
+
+.policy-content article > span {
+    color: #d98a3d;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.policy-content h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+.policy-content p {
+    color: #b9c2bb;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   PRIVACY
+========================================= */
+
+.privacy-section {
+    background: #f5f1e8;
+}
+
+.privacy-box {
+    max-width: 1000px;
+
+    border-top: 1px solid #c5c0b6;
+}
+
+.privacy-item {
+    display: grid;
+
+    grid-template-columns: 80px 1fr;
+
+    gap: 30px;
+
+    padding: 40px 0;
+
+    border-bottom: 1px solid #c5c0b6;
+}
+
+.privacy-item > span {
+    color: #a8754b;
+
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.privacy-item h3 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 26px;
+
+    margin-bottom: 12px;
+}
+
+.privacy-item p {
+    max-width: 800px;
+
+    color: #657069;
+}
+
+.contact-email {
+    color: #b66f32 !important;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   CONTACT CTA
+========================================= */
+
+.contact-cta {
+    background: #e5ddd0;
+
+    text-align: center;
+
+    padding: 130px 20px;
+}
+
+.contact-cta h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+.contact-cta > p:not(.section-label) {
+    color: #68736c;
+
+    max-width: 500px;
+
+    margin: 0 auto 35px;
+}
+
+.cta-button {
+    display: inline-block;
+
+    background: #d98a3d;
+    color: white;
+
+    padding: 16px 28px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.cta-button:hover {
+    background: #b96f2d;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    background: #704d36;
+    color: #f5f1e8;
+
+    padding: 80px 6% 30px;
+}
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns: 1.4fr 0.7fr 0.7fr 1.3fr;
+
+    gap: 60px;
+}
+
+.footer-brand > p {
+    color: #ddd2c6;
+    margin-top: 25px;
+    max-width: 320px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-column h4 {
+    color: #dca06c;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.footer-column a {
+    color: #e6ddd4;
+
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+.newsletter p {
+    color: #ddd2c6;
+    margin-bottom: 10px;
+}
+
+.email-box {
+    display: flex;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.email-box input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 14px;
+
+    color: white;
+}
+
+.email-box input::placeholder {
+    color: #d4c9be;
+}
+
+.email-box button {
+    border: none;
+
+    background: #d98a3d;
+    color: white;
+
+    padding: 0 22px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.footer-bottom {
+    margin-top: 70px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #d1c5ba;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .policy-content {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-content article:nth-child(odd) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .policy-content article:nth-child(even) {
+        padding-left: 0;
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .legal-hero {
+        padding: 80px 8%;
+    }
+
+    .quick-navigation,
+    .content-section {
+        padding: 80px 8%;
+    }
+
+    .policy-link {
+        grid-template-columns: 50px 1fr 30px;
+    }
+
+    .policy-link h3 {
+        font-size: 20px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER  (from main-page.html)
+========================= -->
+
+<header>
+  <div class="nav-wrap">
+    <a href="main-page.html" class="logo" aria-label="Gastadores Mountain Resort — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="#DA9A5E" stroke-width="1"/>
+          <path d="M6 27L15 13L20 20L24 14L34 27" stroke="#EFEAE0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+          <circle cx="27" cy="11" r="3" fill="#DA9A5E"/>
+        </svg>
+      </span>
+      <span class="logo-text">Gastadores<small>Mountain Resort</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link" href="main-page.html">Home</a>
+      <ul>
+        <li>
+          <button class="nav-link" id="accommodationTrigger" aria-haspopup="true" aria-expanded="false">
+            Accommodation <span class="caret"></span>
+          </button>
+          <div class="dropdown" id="accommodationMenu" role="menu">
+            <a href="Header/rooms.html" role="menuitem">Rooms</a>
+            <a href="Header/places-to-stay.html" role="menuitem">Place to Stay</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/Header/amenities.html">Amenities</a></li>
+        <li><a class="nav-link" href="/Header/activites.html">Activities</a></li>
+        <li><a class="nav-link" href="/Header/Celebrations.html">Celebrations</a></li>
+        <li><a class="nav-link" href="/Header/Experience.html">Experience</a></li>
+        <li><a class="nav-link" href="/Header/Location.html">Location</a></li>
+      </ul>
+    </nav>
+
+    <a href="/book.html" class="book-now">Book Now</a>
+  </div>
+</header>
+
+<!-- Mobile drawer + overlay. Kept outside <header> because the header's
+     backdrop-filter would otherwise trap these fixed-position elements. -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="close-drawer" id="closeDrawer" aria-label="Close menu">&times;</button>
+  <nav class="mobile-drawer-nav">
+    <a href="main-page.html">Home</a>
+    <a href="Header/rooms.html">Accommodations</a>
+    <a href="/Header/places-to-stay.html">Place to Stay</a>
+    <a href="/Header/amenities.html">Amenities</a>
+    <a href="/Header/activites.html">Activities</a>
+    <a href="/Header/Celebrations.html">Celebrations</a>
+    <a href="/Header/Experience.html">Experience</a>
+    <a href="/Header/Location.html">Location</a>
+  </nav>
+</div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="legal-hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">GASTADORES MOUNTAIN RESORT</p>
+
+        <h1>
+            Good to know<br>
+            before you stay.
+        </h1>
+
+        <p class="hero-description">
+            Everything you need to know about your stay,
+            your privacy, and the policies that help us
+            provide a comfortable experience.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     QUICK NAVIGATION
+========================= -->
+
+<section class="quick-navigation">
+
+    <p class="section-label">INFORMATION</p>
+
+    <h2>Everything in one place.</h2>
+
+    <div class="policy-links">
+
+        <a href="#faq" class="policy-link">
+            <span class="number">01</span>
+
+            <div>
+                <h3>Frequently Asked Questions</h3>
+                <p>
+                    Find answers to common questions
+                    about your stay.
+                </p>
+            </div>
+
+            <span class="arrow">→</span>
+        </a>
+
+
+        <a href="#terms" class="policy-link">
+            <span class="number">02</span>
+
+            <div>
+                <h3>Terms & Conditions</h3>
+                <p>
+                    The guidelines and conditions
+                    for staying at our resort.
+                </p>
+            </div>
+
+            <span class="arrow">→</span>
+        </a>
+
+
+        <a href="#privacy" class="policy-link">
+            <span class="number">03</span>
+
+            <div>
+                <h3>Privacy Policy</h3>
+                <p>
+                    Learn how we collect and protect
+                    your personal information.
+                </p>
+            </div>
+
+            <span class="arrow">→</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FAQ
+========================= -->
+
+<section class="content-section faq-section" id="faq">
+
+    <div class="section-heading">
+
+        <p class="section-label">01 — FAQs</p>
+
+        <h2>
+            Frequently Asked<br>
+            Questions.
+        </h2>
+
+        <p>
+            We've gathered some of the questions our guests
+            ask most often. If you still need help,
+            feel free to contact us.
+        </p>
+
+    </div>
+
+
+    <div class="faq-list">
+
+        <details>
+            <summary>
+                What time is check-in and check-out?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    Check-in begins at 2:00 PM, while check-out
+                    is until 12:00 PM. If you need an earlier
+                    check-in or later check-out, please contact
+                    our team in advance. Requests are subject
+                    to availability.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                How do I make a reservation?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    You can make a reservation through our
+                    Book Now page. Select your preferred dates,
+                    accommodation, and number of guests, then
+                    provide the required information.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                Can I cancel or change my reservation?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    Yes. Reservation changes and cancellations
+                    may be possible depending on your booking
+                    conditions. Please contact us as soon as
+                    possible if you need to modify your stay.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                Do you allow children?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    Children are welcome at Gastadores Mountain
+                    Resort. Some accommodations may have
+                    different occupancy limits, so please
+                    indicate the number of children when booking.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                Are pets allowed?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    Pets may be allowed in selected areas or
+                    accommodations. Please contact the resort
+                    before your stay so we can provide the
+                    appropriate information.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                Do you provide Wi-Fi?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    Yes. Wi-Fi is available for guests.
+                    Connection quality may vary depending
+                    on the location of your accommodation.
+                </p>
+            </div>
+        </details>
+
+
+        <details>
+            <summary>
+                How can I contact the resort?
+                <span>+</span>
+            </summary>
+
+            <div class="faq-answer">
+                <p>
+                    You can contact us through our official
+                    contact information:
+                </p>
+
+                <p>
+                    <strong>Phone:</strong> +63 9123 456 789
+                    <br>
+                    <strong>Email:</strong> stay@gastadoresresort.com
+                </p>
+            </div>
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TERMS
+========================= -->
+
+<section class="content-section dark-section" id="terms">
+
+    <div class="section-heading light-heading">
+
+        <p class="section-label">02 — TERMS & CONDITIONS</p>
+
+        <h2>
+            Our stay,<br>
+            our shared understanding.
+        </h2>
+
+        <p>
+            These terms help make sure that every guest
+            enjoys a safe, comfortable, and respectful
+            experience at Gastadores Mountain Resort.
+        </p>
+
+    </div>
+
+
+    <div class="policy-content">
+
+        <article>
+            <span>01</span>
+
+            <div>
+                <h3>Reservations</h3>
+
+                <p>
+                    Reservations are subject to availability
+                    and confirmation. Guests are responsible
+                    for providing accurate information when
+                    making a booking.
+                </p>
+            </div>
+        </article>
+
+
+        <article>
+            <span>02</span>
+
+            <div>
+                <h3>Check-in & Check-out</h3>
+
+                <p>
+                    Guests must follow the designated check-in
+                    and check-out times. Special requests are
+                    subject to availability and may require
+                    additional arrangements.
+                </p>
+            </div>
+        </article>
+
+
+        <article>
+            <span>03</span>
+
+            <div>
+                <h3>Guest Responsibility</h3>
+
+                <p>
+                    Guests are expected to treat the resort,
+                    rooms, facilities, staff, and other guests
+                    with respect.
+                </p>
+            </div>
+        </article>
+
+
+        <article>
+            <span>04</span>
+
+            <div>
+                <h3>Damage to Property</h3>
+
+                <p>
+                    Guests may be responsible for damage caused
+                    to resort property through misuse,
+                    negligence, or intentional actions.
+                </p>
+            </div>
+        </article>
+
+
+        <article>
+            <span>05</span>
+
+            <div>
+                <h3>Safety</h3>
+
+                <p>
+                    Guests must follow safety instructions
+                    provided by resort staff and observe
+                    posted rules when using resort facilities.
+                </p>
+            </div>
+        </article>
+
+
+        <article>
+            <span>06</span>
+
+            <div>
+                <h3>Changes to These Terms</h3>
+
+                <p>
+                    Gastadores Mountain Resort may update
+                    these terms when necessary. Updated
+                    terms will apply once published on this
+                    website.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRIVACY
+========================= -->
+
+<section class="content-section privacy-section" id="privacy">
+
+    <div class="section-heading">
+
+        <p class="section-label">03 — PRIVACY POLICY</p>
+
+        <h2>
+            Your information<br>
+            stays with us.
+        </h2>
+
+        <p>
+            We respect your privacy and aim to handle
+            your personal information responsibly.
+        </p>
+
+    </div>
+
+
+    <div class="privacy-box">
+
+        <div class="privacy-item">
+
+            <span>01</span>
+
+            <div>
+                <h3>Information We Collect</h3>
+
+                <p>
+                    When you make an inquiry or reservation,
+                    we may collect information such as your
+                    name, contact information, booking details,
+                    and other information necessary to provide
+                    our services.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="privacy-item">
+
+            <span>02</span>
+
+            <div>
+                <h3>How We Use Your Information</h3>
+
+                <p>
+                    Your information may be used to process
+                    reservations, communicate with you,
+                    provide requested services, and improve
+                    our guest experience.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="privacy-item">
+
+            <span>03</span>
+
+            <div>
+                <h3>Protection of Information</h3>
+
+                <p>
+                    We take reasonable steps to protect
+                    personal information from unauthorized
+                    access, misuse, alteration, or disclosure.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="privacy-item">
+
+            <span>04</span>
+
+            <div>
+                <h3>Sharing of Information</h3>
+
+                <p>
+                    We do not sell your personal information.
+                    Information may only be shared when
+                    necessary to provide requested services
+                    or when required by applicable law.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="privacy-item">
+
+            <span>05</span>
+
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>
+                    If you have questions about this Privacy
+                    Policy or how your information is handled,
+                    please contact us at:
+                </p>
+
+                <p class="contact-email">
+                    stay@gastadoresresort.com
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT CTA
+========================= -->
+
+<section class="contact-cta">
+
+    <p class="section-label">STILL HAVE QUESTIONS?</p>
+
+    <h2>
+        We're happy to<br>
+        hear from you.
+    </h2>
+
+    <p>
+        If you couldn't find what you were looking for,
+        our team is ready to help.
+    </p>
+
+    <a href="main-page.html#contact" class="cta-button">
+        Contact Us →
+    </a>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+                <div class="logo-symbol">⌁</div>
+
+                <div class="logo-text">
+                    <strong>Gastadores</strong>
+                    <span>MOUNTAIN RESORT</span>
+                </div>
+            </div>
+
+            <p>
+                Sitio Mabaang, Barangay Bamban,
+                Gastadores Resort, Philippines
+            </p>
+
+            <p>
+                +63 923 456 7890
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="main-page.html">About Us</a>
+            <a href="main-page.html#activities">Activities</a>
+            <a href="main-page.html#contact">Contact Us</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>HELP</h4>
+
+            <a href="#faq">FAQs</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms & Conditions</a>
+
+        </div>
+
+
+        <div class="footer-column newsletter">
+
+            <h4>STAY IN TOUCH</h4>
+
+            <p>
+                Get seasonal offers and mountain
+                updates in your inbox.
+            </p>
+
+            <div class="email-box">
+
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                >
+
+                <button>Send</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Gastadores Mountain Resort
+        </span>
+
+        <span>
+            Made for slow mornings.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ---------- Desktop Accommodation dropdown ----------
+  function closeDropdowns() {
+    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.nav-link[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  function setupDropdown(triggerId, menuId) {
+    const trigger = document.getElementById(triggerId);
+    const menu = document.getElementById(menuId);
+    if (!trigger || !menu) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = menu.classList.contains('open');
+      closeDropdowns();
+      if (!isOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  setupDropdown('accommodationTrigger', 'accommodationMenu');
+  document.addEventListener('click', closeDropdowns);
+
+  // ---------- Mobile side drawer ----------
+  const menuToggle = document.getElementById('menuToggle');
+  const closeDrawer = document.getElementById('closeDrawer');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+
+  if (menuToggle && mobileDrawer && drawerOverlay) {
+    function openMenu() {
+      mobileDrawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      mobileDrawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileDrawer.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    if (closeDrawer) closeDrawer.addEventListener('click', closeMenu);
+    drawerOverlay.addEventListener('click', closeMenu);
+  }
+});
+</script>
+
+</body>
+</html>
