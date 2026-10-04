@@ -160,6 +160,35 @@
     .room-entry.reverse .room-details{order:0;}
   }
 
+  /* Trail-marker numbering — absolute so it does NOT participate in the grid */
+  .room-entry .marker{
+    position:absolute;
+    left:-64px;
+    top:56px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--pine-950);
+    white-space:nowrap;
+    pointer-events:none;
+    z-index:1;
+  }
+  .room-entry .marker .peg{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:0.45;
+  }
+  @media (max-width:900px){
+    .room-entry .marker{display:none;}
+  }
+
   .room-media .placeholder{
     height:380px; border-radius:var(--radius-organic);
   }
@@ -311,7 +340,7 @@
 
     <!-- Room 01 -->
     <article class="room-entry" id="pinewood">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 01</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 01</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
@@ -348,7 +377,7 @@
 
     <!-- Room 02 -->
     <article class="room-entry reverse" id="mossvale">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 02</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 02</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
@@ -385,7 +414,7 @@
 
     <!-- Room 03 -->
     <article class="room-entry" id="highland">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 03</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 03</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
@@ -422,7 +451,7 @@
 
     <!-- Room 04 -->
     <article class="room-entry reverse">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 04</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 04</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
@@ -438,7 +467,7 @@
         <p class="room-tagline">Our simplest room — still wrapped in cedar and quiet.</p>
         <p class="room-desc">A compact, well-lit room for solo travelers or couples who mostly want to be out on the trails. Cedar-panelled walls, a writing desk by the window, and a view straight into the treeline.</p>
         <div class="quick-facts">
-          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 2 guests</div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 1 0 7.75"/></svg> 2 guests</div>
           <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg> 1 double bed</div>
           <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg> 22 sqm</div>
         </div>
@@ -459,7 +488,7 @@
 
     <!-- Room 05 -->
     <article class="room-entry">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 05</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 05</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
@@ -496,7 +525,7 @@
 
     <!-- Room 06 -->
     <article class="room-entry reverse">
-      <span class="marker" style="color:var(--pine-950); left:-64px;"><span class="num">ROOM 06</span><span class="peg"></span></span>
+      <span class="marker"><span class="num">ROOM 06</span><span class="peg"></span></span>
       <div class="room-media">
         <div class="placeholder">
           <div class="ph-inner">
