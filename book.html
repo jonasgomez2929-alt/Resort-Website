@@ -1,673 +1,507 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Gastadores Mountain Resort Booking</title>
 
     <style>
-
-        /* =========================
+      /* =========================
            GENERAL
         ========================= */
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0d2118;
-            color: #f3eee3;
-            min-height: 100vh;
-        }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #0d2118;
+        color: #f3eee3;
+        min-height: 100vh;
+      }
 
-
-        /* =========================
+      /* =========================
            MAIN BOOKING SECTION
         ========================= */
 
-        .booking-section {
+      .booking-section {
+        min-height: 100vh;
 
-            min-height: 100vh;
+        padding: 80px 10%;
 
-            padding: 80px 10%;
+        display: grid;
 
-            display: grid;
+        grid-template-columns: 1fr 1fr;
 
-            grid-template-columns: 1fr 1fr;
+        gap: 70px;
 
-            gap: 70px;
+        align-items: center;
+      }
 
-            align-items: center;
-        }
-
-
-        /* =========================
+      /* =========================
            LEFT SIDE
         ========================= */
 
-        .booking-info {
-            max-width: 620px;
-        }
+      .booking-info {
+        max-width: 620px;
+      }
 
+      .small-title {
+        color: #d8873e;
 
-        .small-title {
+        font-size: 12px;
 
-            color: #d8873e;
+        letter-spacing: 4px;
 
-            font-size: 12px;
+        font-weight: bold;
 
-            letter-spacing: 4px;
+        margin-bottom: 30px;
+      }
 
-            font-weight: bold;
+      .booking-info h1 {
+        font-family: Georgia, "Times New Roman", serif;
 
-            margin-bottom: 30px;
-        }
+        font-size: 52px;
 
+        line-height: 1.35;
 
-        .booking-info h1 {
+        font-weight: bold;
 
-            font-family: Georgia, "Times New Roman", serif;
+        margin-bottom: 28px;
+      }
 
-            font-size: 52px;
+      .booking-description {
+        color: #b9bbb0;
 
-            line-height: 1.35;
+        font-size: 18px;
 
-            font-weight: bold;
+        line-height: 1.6;
 
-            margin-bottom: 28px;
-        }
+        max-width: 550px;
 
+        margin-bottom: 35px;
+      }
 
-        .booking-description {
-
-            color: #b9bbb0;
-
-            font-size: 18px;
-
-            line-height: 1.6;
-
-            max-width: 550px;
-
-            margin-bottom: 35px;
-        }
-
-
-        /* =========================
+      /* =========================
            DIVIDER
         ========================= */
 
-        .divider {
+      .divider {
+        width: 100%;
 
-            width: 100%;
+        height: 1px;
 
-            height: 1px;
+        background: rgba(255, 255, 255, 0.2);
 
-            background: rgba(255, 255, 255, 0.20);
+        margin-bottom: 25px;
+      }
 
-            margin-bottom: 25px;
-        }
-
-
-        /* =========================
+      /* =========================
            CONTACT INFORMATION
         ========================= */
 
-        .contact-row {
+      .contact-row {
+        display: grid;
 
-            display: grid;
+        grid-template-columns: 90px 1fr;
 
-            grid-template-columns: 90px 1fr;
+        margin-bottom: 20px;
+      }
 
-            margin-bottom: 20px;
-        }
+      .contact-label {
+        color: #d8873e;
 
+        font-size: 12px;
 
-        .contact-label {
+        letter-spacing: 2px;
 
-            color: #d8873e;
+        font-weight: bold;
+      }
 
-            font-size: 12px;
+      .contact-value {
+        color: #f2eee5;
 
-            letter-spacing: 2px;
+        font-size: 16px;
 
-            font-weight: bold;
-        }
+        line-height: 1.6;
+      }
 
-
-        .contact-value {
-
-            color: #f2eee5;
-
-            font-size: 16px;
-
-            line-height: 1.6;
-        }
-
-
-        /* =========================
+      /* =========================
            BOOKING CARD
         ========================= */
 
-        .booking-card {
+      .booking-card {
+        background: #1c3829;
 
-            background: #1c3829;
+        border-radius: 22px;
 
-            border-radius: 22px;
+        padding: 40px 36px;
 
-            padding: 40px 36px;
+        width: 100%;
+      }
 
-            width: 100%;
-        }
-
-
-        /* =========================
+      /* =========================
            FORM
         ========================= */
 
-        .booking-form {
+      .booking-form {
+        display: flex;
 
-            display: flex;
+        flex-direction: column;
+      }
 
-            flex-direction: column;
-        }
+      /* TWO COLUMNS */
 
+      .form-row {
+        display: grid;
 
-        /* TWO COLUMNS */
+        grid-template-columns: 1fr 1fr;
 
-        .form-row {
+        gap: 20px;
 
-            display: grid;
+        margin-bottom: 22px;
+      }
 
-            grid-template-columns: 1fr 1fr;
+      /* FORM GROUP */
 
-            gap: 20px;
+      .form-group {
+        display: flex;
 
-            margin-bottom: 22px;
-        }
+        flex-direction: column;
+      }
 
+      .form-group label {
+        color: #c7c5b7;
 
-        /* FORM GROUP */
+        font-size: 11px;
 
-        .form-group {
+        letter-spacing: 2px;
 
-            display: flex;
+        margin-bottom: 10px;
+      }
 
-            flex-direction: column;
-        }
+      /* INPUTS */
 
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
 
-        .form-group label {
+        background: #284435;
 
-            color: #c7c5b7;
+        border: 1px solid #506456;
 
-            font-size: 11px;
+        border-radius: 7px;
 
-            letter-spacing: 2px;
+        color: #f3eee3;
 
-            margin-bottom: 10px;
-        }
+        font-size: 16px;
 
+        padding: 14px;
 
-        /* INPUTS */
+        outline: none;
 
-        .form-group input,
-        .form-group textarea {
+        transition: 0.3s ease;
+      }
 
-            width: 100%;
+      .form-group input {
+        height: 46px;
+      }
 
-            background: #284435;
+      .form-group textarea {
+        height: 96px;
 
-            border: 1px solid #506456;
+        resize: vertical;
+      }
 
-            border-radius: 7px;
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #8d9b91;
+      }
 
-            color: #f3eee3;
+      /* INPUT FOCUS */
 
-            font-size: 16px;
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #d8873e;
 
-            padding: 14px;
+        background: #2b4937;
+      }
 
-            outline: none;
-
-            transition: 0.3s ease;
-        }
-
-
-        .form-group input {
-
-            height: 46px;
-        }
-
-
-        .form-group textarea {
-
-            height: 96px;
-
-            resize: vertical;
-        }
-
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-
-            color: #8d9b91;
-        }
-
-
-        /* INPUT FOCUS */
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-
-            border-color: #d8873e;
-
-            background: #2b4937;
-        }
-
-
-        /* =========================
+      /* =========================
            GUEST FIELD
         ========================= */
 
-        .guest-field {
+      .guest-field {
+        margin-bottom: 22px;
+      }
 
-            margin-bottom: 22px;
-        }
-
-
-        /* =========================
+      /* =========================
            MESSAGE
         ========================= */
 
-        .message-field {
+      .message-field {
+        margin-bottom: 32px;
+      }
 
-            margin-bottom: 32px;
-        }
-
-
-        /* =========================
+      /* =========================
            SEND BUTTON
         ========================= */
 
-        .submit-button {
+      .submit-button {
+        width: 142px;
 
-            width: 142px;
+        height: 48px;
 
-            height: 48px;
+        border: none;
 
-            border: none;
+        border-radius: 8px;
 
-            border-radius: 8px;
+        background: #d8873e;
 
-            background: #d8873e;
+        color: white;
 
-            color: white;
+        font-size: 14px;
 
-            font-size: 14px;
+        font-weight: bold;
 
-            font-weight: bold;
+        cursor: pointer;
 
-            cursor: pointer;
+        transition: 0.3s ease;
+      }
 
-            transition: 0.3s ease;
-        }
+      .submit-button:hover {
+        background: #bb6f2e;
 
+        transform: translateY(-2px);
+      }
 
-        .submit-button:hover {
-
-            background: #bb6f2e;
-
-            transform: translateY(-2px);
-        }
-
-
-        /* =========================
+      /* =========================
            TABLET
         ========================= */
 
-        @media (max-width: 1000px) {
+      @media (max-width: 1000px) {
+        .booking-section {
+          padding: 70px 7%;
 
-            .booking-section {
-
-                padding: 70px 7%;
-
-                gap: 40px;
-            }
-
-
-            .booking-info h1 {
-
-                font-size: 44px;
-            }
+          gap: 40px;
         }
 
+        .booking-info h1 {
+          font-size: 44px;
+        }
+      }
 
-        /* =========================
+      /* =========================
            MOBILE
         ========================= */
 
-        @media (max-width: 800px) {
+      @media (max-width: 800px) {
+        .booking-section {
+          grid-template-columns: 1fr;
 
-            .booking-section {
-
-                grid-template-columns: 1fr;
-
-                padding: 60px 25px;
-            }
-
-
-            .booking-info {
-
-                max-width: 100%;
-            }
-
-
-            .booking-info h1 {
-
-                font-size: 42px;
-            }
+          padding: 60px 25px;
         }
 
-
-        @media (max-width: 550px) {
-
-            .booking-info h1 {
-
-                font-size: 36px;
-            }
-
-
-            .booking-description {
-
-                font-size: 16px;
-            }
-
-
-            .form-row {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .booking-card {
-
-                padding: 28px 22px;
-            }
-
-
-            .contact-row {
-
-                grid-template-columns: 75px 1fr;
-            }
+        .booking-info {
+          max-width: 100%;
         }
 
+        .booking-info h1 {
+          font-size: 42px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .booking-info h1 {
+          font-size: 36px;
+        }
+
+        .booking-description {
+          font-size: 16px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .booking-card {
+          padding: 28px 22px;
+        }
+
+        .contact-row {
+          grid-template-columns: 75px 1fr;
+        }
+      }
     </style>
-</head>
+  </head>
 
-
-<body>
-
-
+  <body>
     <!-- =========================
          BOOKING PAGE
     ========================= -->
 
     <main class="booking-section">
-
-
-        <!-- =========================
+      <!-- =========================
              LEFT INFORMATION
         ========================= -->
 
-        <section class="booking-info">
+      <section class="booking-info">
+        <div class="small-title">CONTACT US FOR RESERVATION</div>
 
-            <div class="small-title">
-                CONTACT US FOR RESERVATION
-            </div>
+        <h1>Let's set your dates on the hotel resort.</h1>
 
+        <p class="booking-description">
+          Fill in your travel details and our team will confirm availability
+          within 24 hours.
+        </p>
 
-            <h1>
-                Let's set your dates on the mountain.
-            </h1>
+        <div class="divider"></div>
 
+        <!-- ADDRESS -->
 
-            <p class="booking-description">
+        <div class="contact-row">
+          <div class="contact-label">ADDRESS</div>
 
-                Fill in your travel details and our team
-                will confirm availability within 24 hours.
+          <div class="contact-value">
+            Brgy. Bamban Sitio Pinatubo, Tagkawayan Quezon, Gastadores Mountain
+            Resort, Philippines
+          </div>
+        </div>
 
-            </p>
+        <!-- PHONE -->
 
+        <div class="contact-row">
+          <div class="contact-label">PHONE</div>
 
-            <div class="divider"></div>
+          <div class="contact-value">+63 9123 456 789</div>
+        </div>
 
+        <!-- EMAIL -->
 
-            <!-- ADDRESS -->
+        <div class="contact-row">
+          <div class="contact-label">EMAIL</div>
 
-            <div class="contact-row">
+          <div class="contact-value">stay@nameofthebusiness.com</div>
+        </div>
+      </section>
 
-                <div class="contact-label">
-                    ADDRESS
-                </div>
-
-                <div class="contact-value">
-
-                    Brgy. Bamban Sitio Pinatubo,
-                    Tagkawayan Quezon,
-                    Gastadores Mountain Resort,
-                    Philippines
-
-                </div>
-
-            </div>
-
-
-            <!-- PHONE -->
-
-            <div class="contact-row">
-
-                <div class="contact-label">
-                    PHONE
-                </div>
-
-                <div class="contact-value">
-                    +63 9123 456 789
-                </div>
-
-            </div>
-
-
-            <!-- EMAIL -->
-
-            <div class="contact-row">
-
-                <div class="contact-label">
-                    EMAIL
-                </div>
-
-                <div class="contact-value">
-                    stay@gastadoresresort.com
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
+      <!-- =========================
              BOOKING FORM
         ========================= -->
 
-        <section class="booking-card">
+      <section class="booking-card">
+        <form
+          class="booking-form"
+          action="mailto:stay@gastadoresresort.com"
+          method="post"
+          enctype="text/plain"
+        >
+          <!-- FULL NAME + EMAIL -->
 
-            <form
-                class="booking-form"
-                action="mailto:stay@gastadoresresort.com"
-                method="post"
-                enctype="text/plain"
-            >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullname"> FULL NAME </label>
 
+              <input
+                type="text"
+                id="fullname"
+                name="Full Name"
+                placeholder="Juan Dela Cruz"
+                required
+              />
+            </div>
 
-                <!-- FULL NAME + EMAIL -->
+            <div class="form-group">
+              <label for="email"> EMAIL ADDRESS </label>
 
-                <div class="form-row">
+              <input
+                type="email"
+                id="email"
+                name="Email"
+                placeholder="you@email.com"
+                required
+              />
+            </div>
+          </div>
 
-                    <div class="form-group">
+          <!-- CELLPHONE NUMBER -->
 
-                        <label for="fullname">
-                            FULL NAME
-                        </label>
+          <div class="form-group guest-field">
+            <label for="cellphoneNumber"> CELLPHONE NUMBER </label>
 
-                        <input
-                            type="text"
-                            id="fullname"
-                            name="Full Name"
-                            placeholder="Juan Dela Cruz"
-                            required
-                        >
+            <input
+              type="number"
+              id="cellphoneNumber"
+              name="Cellphone Number"
+              placeholder="0900 000 0000"
+              min="1"
+              required
+            />
+          </div>
 
-                    </div>
+          <!-- CHECK IN + CHECK OUT -->
 
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkin"> CHECK-IN </label>
 
-                    <div class="form-group">
+              <input type="date" id="checkin" name="Check In" required />
+            </div>
 
-                        <label for="email">
-                            EMAIL ADDRESS
-                        </label>
+            <div class="form-group">
+              <label for="checkout"> CHECK-OUT </label>
 
-                        <input
-                            type="email"
-                            id="email"
-                            name="Email"
-                            placeholder="you@email.com"
-                            required
-                        >
+              <input type="date" id="checkout" name="Check Out" required />
+            </div>
+          </div>
 
-                    </div>
+          <!-- NUMBER OF GUESTS -->
 
-                </div>
+          <div class="form-group guest-field">
+            <label for="guests"> NUMBER OF GUESTS </label>
 
-                <!-- CELLPHONE NUMBER -->
+            <input
+              type="number"
+              id="guests"
+              name="Number of Guests"
+              placeholder="2"
+              min="1"
+              required
+            />
+          </div>
 
-                <div class="form-group guest-field">
+          <!-- MESSAGE -->
 
-                    <label for="cellphoneNumber">
-                        CELLPHONE NUMBER
-                    </label>
+          <div class="form-group message-field">
+            <label for="message"> MESSAGE (OPTIONAL) </label>
 
-                    <input
-                        type="number"
-                        id="cellphoneNumber"
-                        name="Cellphone Number"
-                        placeholder="0900 000 0000"
-                        min="1"
-                        required
-                    >
+            <textarea
+              id="message"
+              name="Message"
+              placeholder="Any special requests?"
+            ></textarea>
+          </div>
 
-                </div>
+          <p
+            style="
+              padding-bottom: 25px;
+              font-family: &quot;Courier New&quot;, Courier, monospace;
+              font-style: italic;
+            "
+          >
+            Note: After sending the email, you will receive a confirmation call
+            via phone call by one of our staffs, Thank You.
+          </p>
 
+          <!-- SEND EMAIL -->
 
-
-                <!-- CHECK IN + CHECK OUT -->
-
-                <div class="form-row">
-
-                    <div class="form-group">
-
-                        <label for="checkin">
-                            CHECK-IN
-                        </label>
-
-                        <input
-                            type="date"
-                            id="checkin"
-                            name="Check In"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="checkout">
-                            CHECK-OUT
-                        </label>
-
-                        <input
-                            type="date"
-                            id="checkout"
-                            name="Check Out"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- NUMBER OF GUESTS -->
-
-                <div class="form-group guest-field">
-
-                    <label for="guests">
-                        NUMBER OF GUESTS
-                    </label>
-
-                    <input
-                        type="number"
-                        id="guests"
-                        name="Number of Guests"
-                        placeholder="2"
-                        min="1"
-                        required
-                    >
-
-                </div>
-
-
-
-                <!-- MESSAGE -->
-
-                <div class="form-group message-field">
-
-                    <label for="message">
-                        MESSAGE (OPTIONAL)
-                    </label>
-
-                    <textarea
-                        id="message"
-                        name="Message"
-                        placeholder="Any special requests?"
-                    ></textarea>
-
-                </div>
-
-                <p style="padding-bottom: 25px; font-family: 'Courier New', Courier, monospace; font-style: italic;">Note: After sending the email, you will receive a confirmation call via phone call by one of our staffs, Thank You.</p>
-
-                <!-- SEND EMAIL -->
-
-                <button
-                    type="submit"
-                    class="submit-button"
-                >
-                    Send Email
-                </button>
-
-            </form>
-
-        </section>
-
+          <button type="submit" class="submit-button">Send Email</button>
+        </form>
+      </section>
     </main>
-
-</body>
-
+  </body>
 </html>
