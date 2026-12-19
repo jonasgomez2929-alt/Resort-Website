@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activities — Gastadores Mountain Resort</title>
+    <link rel="stylesheet" href="../navigation/navigation.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f3eee3;
+        --cream-deep: #ece5d6;
+        --ink: #20291f;
+        --green-deep: #1c2b23;
+        --terracotta: #d3874a;
+        --terracotta-deep: #b96f38;
+        --olive: #7c8268;
+        --brown: #875c3a;
+        --brown-deep: #6f4a2e;
+        --line: rgba(32, 41, 31, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Work Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+        margin: 0;
+        color: var(--ink);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .overline {
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--olive);
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ---------- HEADER (matches the header used on the rest of the Gastadores site) ---------- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(19, 31, 25, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(239, 234, 224, 0.22);
+      }
+      .nav-wrap {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 32px;
+        gap: 24px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #efeae0;
+        flex-shrink: 0;
+      }
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-text {
+        font-family: "Fraunces", serif;
+        font-size: 1.05rem;
+        color: #efeae0;
+        line-height: 1.15;
+      }
+      .logo-text small {
+        display: block;
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        color: #afbd9f;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      nav.main-nav {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      nav.main-nav > ul {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav.main-nav > ul > li {
+        position: relative;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 10px 14px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: #efeae0;
+        border-radius: 5px;
+        border: none;
+        background: none;
+        white-space: nowrap;
+        cursor: pointer;
+        font-family: "Work Sans", sans-serif;
+      }
+      .nav-link:hover,
+      .nav-link[aria-expanded="true"],
+      .nav-link.is-active {
+        color: #da9a5e;
+      }
+      .caret {
+        width: 8px;
+        height: 8px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        margin-top: -3px;
+        transition: transform 0.2s ease;
+      }
+      .nav-link[aria-expanded="true"] .caret {
+        transform: rotate(225deg);
+        margin-top: 3px;
+      }
+
+      .dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%) translateY(-6px);
+        min-width: 190px;
+        background: #f6f3ec;
+        border: 1px solid rgba(27, 27, 22, 0.14);
+        border-radius: 8px;
+        box-shadow: 0 18px 40px -20px rgba(19, 31, 25, 0.45);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease,
+          visibility 0.18s;
+      }
+      .dropdown.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      .dropdown a {
+        display: block;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        color: #1b1b16;
+        border-radius: 5px;
+        font-family: "Work Sans", sans-serif;
+      }
+      .dropdown a:hover {
+        background: #efeae0;
+        color: #6b4a34;
+      }
+
+      .book-now {
+        flex-shrink: 0;
+        background: #c97d3e;
+        color: #f6f3ec;
+        padding: 11px 22px;
+        border-radius: 6px 22px 6px 22px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: none;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+        font-family: "Work Sans", sans-serif;
+      }
+      .book-now:hover {
+        background: #da9a5e;
+        transform: translateY(-1px);
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: #efeae0;
+        width: 34px;
+        height: 34px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .menu-toggle span {
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+        display: block;
+      }
+
+      @media (max-width: 1080px) {
+        nav.main-nav {
+          display: none;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+        .book-now {
+          padding: 9px 16px;
+          font-size: 0.78rem;
+        }
+        nav.main-nav.mobile-open {
+          display: flex;
+          position: fixed;
+          inset: 70px 0 0 0;
+          background: #131f19;
+          flex-direction: column;
+          padding: 20px;
+          overflow-y: auto;
+        }
+        nav.main-nav.mobile-open > ul {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          width: 100%;
+        }
+        nav.main-nav.mobile-open .nav-link {
+          width: 100%;
+          justify-content: space-between;
+          padding: 16px 10px;
+          font-size: 1rem;
+        }
+        nav.main-nav.mobile-open .dropdown {
+          position: static;
+          transform: none;
+          width: 100%;
+          box-shadow: none;
+          max-height: 0;
+          opacity: 1;
+          visibility: visible;
+          overflow: hidden;
+          padding: 0;
+          transition: max-height 0.25s ease;
+        }
+        nav.main-nav.mobile-open .dropdown.open {
+          max-height: 200px;
+          padding: 8px;
+        }
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative;
+        min-height: 78vh;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 48px 80px;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(16, 20, 15, 0.25) 0%,
+            rgba(16, 20, 15, 0.15) 40%,
+            rgba(16, 20, 15, 0.75) 100%
+          ),
+          url("https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=2000&q=80")
+            center/cover no-repeat;
+      }
+      .hero-inner {
+        max-width: 760px;
+      }
+      .hero .overline {
+        color: #e7c9a6;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .hero h1 {
+        color: #f8f4ea;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        line-height: 1.1;
+        margin-bottom: 22px;
+      }
+      .hero p {
+        color: #e5e0d2;
+        font-size: 1.05rem;
+        line-height: 1.65;
+        max-width: 540px;
+        font-weight: 300;
+      }
+
+      /* ---------- TRAIL INTRO ---------- */
+      .intro {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 100px 48px 40px;
+        text-align: center;
+      }
+      .intro .overline {
+        display: block;
+        margin-bottom: 18px;
+      }
+      .intro h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        margin-bottom: 20px;
+      }
+      .intro p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: #3c4636;
+        font-weight: 300;
+        max-width: 60ch;
+        margin: 0 auto;
+      }
+
+      /* ---------- TRAIL TIMELINE ---------- */
+      .trail {
+        position: relative;
+        max-width: 1100px;
+        margin: 60px auto 0;
+        padding: 0 48px 120px;
+      }
+      .trail::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        bottom: 60px;
+        width: 2px;
+        transform: translateX(-50%);
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--terracotta) 0,
+          var(--terracotta) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      }
+      .stop {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 90px 1fr;
+        align-items: center;
+        margin-bottom: 70px;
+      }
+      .stop .node {
+        grid-column: 2;
+        justify-self: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--green-deep);
+        color: #f4c99a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        border: 3px solid var(--cream);
+        box-shadow: 0 0 0 2px var(--terracotta);
+        z-index: 2;
+      }
+      .stop .node strong {
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        color: #f8f4ea;
+        font-weight: 500;
+      }
+      .stop .side {
+        padding: 0 20px;
+      }
+      .stop .media {
+        border-radius: 4px;
+        overflow: hidden;
+        aspect-ratio: 16/11;
+      }
+      .stop .media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .stop:hover .media img {
+        transform: scale(1.05);
+      }
+      .stop .copy h3 {
+        font-size: 1.35rem;
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+      .stop .copy p {
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: #3c4636;
+        font-weight: 300;
+      }
+      .stop .copy .overline {
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .stop.left .copy {
+        grid-column: 1;
+        text-align: right;
+      }
+      .stop.left .media {
+        grid-column: 3;
+      }
+      .stop.right .media {
+        grid-column: 1;
+      }
+      .stop.right .copy {
+        grid-column: 3;
+        text-align: left;
+      }
+
+      @media (max-width: 860px) {
+        .trail::before {
+          left: 26px;
+        }
+        .stop {
+          grid-template-columns: 60px 1fr;
+          margin-bottom: 56px;
+        }
+        .stop .node {
+          grid-column: 1;
+          width: 52px;
+          height: 52px;
+        }
+        .stop.left .copy,
+        .stop.right .copy {
+          grid-column: 2;
+          text-align: left;
+          order: 2;
+          margin-top: 18px;
+        }
+        .stop.left .media,
+        .stop.right .media {
+          grid-column: 2;
+          order: 1;
+        }
+        .stop .side {
+          padding: 0;
+        }
+      }
+
+      /* ---------- CLOSING ---------- */
+      .closing {
+        background: var(--green-deep);
+        color: #efe9dc;
+        padding: 100px 48px;
+        text-align: center;
+      }
+      .closing .overline {
+        color: #c9bc9a;
+        margin-bottom: 20px;
+      }
+      .closing h2 {
+        color: #f7f2e6;
+        font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+        max-width: 16ch;
+        margin: 0 auto 32px;
+        line-height: 1.15;
+      }
+      .closing .book-btn {
+        padding: 16px 34px;
+        font-size: 1rem;
+        display: inline-block;
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        background: var(--brown);
+        color: #f4ead9;
+      }
+      .footer-top {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 70px 48px 50px;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+        gap: 40px;
+      }
+      .footer-brand .name {
+        font-family: "Fraunces", serif;
+        font-size: 1.25rem;
+        color: #fbf6ea;
+      }
+      .footer-brand .sub {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        color: #e3cdb3;
+        margin: 4px 0 20px;
+      }
+      .footer-brand p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #f0e2cf;
+        max-width: 26ch;
+        margin-bottom: 22px;
+      }
+      .socials {
+        display: flex;
+        gap: 10px;
+      }
+      .socials a {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(244, 234, 217, 0.45);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+      footer h4 {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        color: #e9c9a3;
+        margin-bottom: 18px;
+        text-transform: uppercase;
+      }
+      footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      footer ul a {
+        font-size: 0.92rem;
+        color: #f0e2cf;
+      }
+      footer ul a:hover {
+        color: #fff;
+      }
+      .newsletter p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #f0e2cf;
+        margin-bottom: 16px;
+      }
+      .newsletter-form {
+        display: flex;
+        border-bottom: 1px solid rgba(244, 234, 217, 0.5);
+        padding-bottom: 10px;
+      }
+      .newsletter-form input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #fbf6ea;
+        font-family: "Work Sans", sans-serif;
+        font-size: 0.92rem;
+        flex: 1;
+      }
+      .newsletter-form input::placeholder {
+        color: rgba(244, 234, 217, 0.55);
+      }
+      .newsletter-form button {
+        background: none;
+        border: none;
+        color: #f4c99a;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(244, 234, 217, 0.25);
+        padding: 22px 48px;
+        max-width: 1360px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: #e3cdb3;
+      }
+
+      @media (max-width: 960px) {
+        .hero {
+          padding: 0 22px 60px;
+        }
+        .intro {
+          padding: 60px 22px 20px;
+        }
+        .trail {
+          padding: 0 22px 80px;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          padding: 50px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="navigation"></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="overline">Off the porch, onto the trail</span>
+        <h1>Six ways to spend a day on the mountain.</h1>
+        <p>
+          Some guests never leave the hammock. This is for the ones who do — a
+          trail of things to do, in the order most people end up doing them.
+        </p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <span class="overline">The Trail</span>
+      <h2>Follow it as far as you like.</h2>
+      <p>
+        Every activity here sits along the same path that runs behind the lodge
+        — some stops are five minutes from your door, others take the whole
+        morning. There's no set order. Pick a marker and go.
+      </p>
+    </section>
+
+    <div class="trail">
+      <div class="stop left">
+        <div class="side copy">
+          <span class="overline">Trail Marker 01</span>
+          <h3>Sunrise Ridge Hike</h3>
+          <p>
+            A 45-minute climb to the highest lookout on the property, timed for
+            first light over the valley. Guides leave from the lodge every
+            morning at 5:45.
+          </p>
+        </div>
+        <div class="node"><strong>01</strong>HIKE</div>
+        <div class="side media">
+          <img
+            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+            alt="Sunrise ridge hike"
+          />
+        </div>
+      </div>
+
+      <div class="stop right">
+        <div class="side media">
+          <img
+            src="https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=900&q=80"
+            alt="Kayaking on mountain lake"
+          />
+        </div>
+        <div class="node"><strong>02</strong>PADDLE</div>
+        <div class="side copy">
+          <span class="overline">Trail Marker 02</span>
+          <h3>Highland Lake Kayaking</h3>
+          <p>
+            Calm water, no motors allowed. Kayaks and paddleboards are free to
+            take out any time before 6pm — the far end of the lake is the
+            quietest.
+          </p>
+        </div>
+      </div>
+
+      <div class="stop left">
+        <div class="side copy">
+          <span class="overline">Trail Marker 03</span>
+          <h3>Forest Mountain Biking</h3>
+          <p>
+            Three marked routes through the pine — an easy loop for beginners,
+            and a steeper ridge trail for anyone who wants their legs to feel it
+            later.
+          </p>
+        </div>
+        <div class="node"><strong>03</strong>BIKE</div>
+        <div class="side media">
+          <img
+            src="/acrivities-sample/63472675993949163.jpg"
+            alt="Mountain biking through forest"
+          />
+        </div>
+      </div>
+
+      <div class="stop right">
+        <div class="side media">
+          <img
+            src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80"
+            alt="Outdoor yoga session"
+          />
+        </div>
+        <div class="node"><strong>04</strong>YOGA</div>
+        <div class="side copy">
+          <span class="overline">Trail Marker 04</span>
+          <h3>Morning Yoga on the Deck</h3>
+          <p>
+            A quieter option, right outside the main lodge. Mats are provided,
+            sessions run at 7am, and it's the one stop on the trail you don't
+            need shoes for.
+          </p>
+        </div>
+      </div>
+
+      <div class="stop left">
+        <div class="side copy">
+          <span class="overline">Trail Marker 05</span>
+          <h3>Evening Campfire &amp; Stories</h3>
+          <p>
+            As the sun drops behind the ridge, the fire pit fills up. Bring
+            nothing — marshmallows, blankets, and the stories are already there.
+          </p>
+        </div>
+        <div class="node"><strong>05</strong>FIRE</div>
+        <div class="side media">
+          <img
+            src="/acrivities-sample/Group of people around campfire.jpg"
+            alt="Evening campfire"
+          />
+        </div>
+      </div>
+
+      <div class="stop right">
+        <div class="side media">
+          <img
+            src="/acrivities-sample/1114289132843633215.jpg"
+            alt="Stargazing at night"
+          />
+        </div>
+        <div class="node"><strong>06</strong>STARS</div>
+        <div class="side copy">
+          <span class="overline">Trail Marker 06</span>
+          <h3>Stargazing at the Overlook</h3>
+          <p>
+            The mountain has almost no light of its own. On clear nights, the
+            overlook past the campfire is the last stop on the trail — and the
+            darkest sky you'll see all year.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="closing">
+      <span class="overline">Pick a marker</span>
+      <h2>The trail's open whenever you're ready.</h2>
+      <a class="book-btn" href="#">Book Now</a>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="name">Gastadores</div>
+          <div class="sub">MOUNTAIN RESORT</div>
+          <p>Sitio Mabaang, Barangay Bamban, Gastadores Resort, Philippines</p>
+          <div class="socials"><a href="#">f</a><a href="#">✉</a></div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/policies.html">About Us</a></li>
+            <li><a href="/Header/places-to-stay.html">Accommodation</a></li>
+            <li><a href="/Header/location.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="/policies.html#faq">FAQs</a></li>
+            <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+            <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="newsletter">
+          <h4>Stay in Touch</h4>
+          <p>Get seasonal offers and mountain updates in your inbox.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email" />
+            <button>Send</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Gastadores Mountain Resort. All rights reserved.</span>
+        <span>Designed for slow mornings and mountain air.</span>
+      </div>
+    </footer>
+
+    <script src="../navigation/navigation.js"></script>
+  </body>
+</html>
