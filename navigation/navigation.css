@@ -1,0 +1,293 @@
+/* ============================== HEADER ============================== */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(19, 31, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-light, rgba(244, 234, 217, 0.25));
+}
+
+.nav-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fog-100, #f4ead9);
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-family: "Fraunces", serif;
+  font-size: 1.05rem;
+  color: var(--fog-100, #f4ead9);
+  line-height: 1.15;
+}
+
+.logo-text small {
+  display: block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--moss-300, #b7b9a0);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+nav.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+nav.main-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav.main-nav > ul > li {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--fog-100, #f4ead9);
+  border-radius: 5px;
+  border: none;
+  background: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link[aria-expanded="true"] {
+  color: var(--amber-400, #e7b878);
+}
+
+.caret {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform 0.2s ease;
+}
+
+.nav-link[aria-expanded="true"] .caret {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+
+/* ============================== DROPDOWN ============================== */
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 190px;
+  background: var(--fog-50, #f4ead9);
+  border: 1px solid var(--line, rgba(32, 41, 31, 0.16));
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft, 0 8px 24px rgba(0, 0, 0, 0.12));
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+
+.dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--ink-900, #20291f);
+  border-radius: 5px;
+}
+
+.dropdown a:hover {
+  background: var(--fog-100, #f8f4ea);
+  color: var(--bark-700, #6f4a2e);
+}
+
+/* ============================== BOOK NOW ============================== */
+
+.book-now {
+  flex-shrink: 1;
+  background: var(--amber-500, #d3874a);
+  color: var(--fog-50, #f4ead9);
+  padding: 11px 22px;
+  border-radius: var(--radius-organic, 8px);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.book-now:hover {
+  background: var(--amber-400, #e7b878);
+  transform: translateY(-1px);
+}
+
+/* ============================== HAMBURGER ============================== */
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--fog-100, #f4ead9);
+  width: 34px;
+  height: 34px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  display: block;
+}
+
+/* ==========================================================================
+   MOBILE DRAWER & OVERLAY STYLES
+   ========================================================================== */
+
+.mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  nav.main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .book-now {
+    padding: 9px 16px;
+    font-size: 0.78rem;
+  }
+
+  /* ============================== MOBILE DRAWER ============================== */
+
+  .mobile-drawer {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 9999;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+    padding: 24px 20px;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+  }
+
+  /* ============================== DRAWER OPEN ============================== */
+
+  .mobile-drawer.open {
+    transform: translateX(0);
+  }
+
+  /* ============================== CLOSE BUTTON ============================== */
+
+  .close-drawer {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--pine-950, #1c2b23);
+    cursor: pointer;
+  }
+
+  /* ============================== MOBILE LINKS ============================== */
+
+  .mobile-drawer-nav {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-drawer-nav a {
+    font-family: "Work Sans", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--pine-950, #1c2b23);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .mobile-drawer-nav a:hover {
+    color: var(--amber-500, #d3874a);
+  }
+
+  /* ============================== BACKDROP OVERLAY ============================== */
+
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .drawer-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- Navigation appearance on main page ---------- */

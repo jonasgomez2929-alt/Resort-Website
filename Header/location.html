@@ -1,289 +1,727 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Location — Gastadores Mountain Resort</title>
-<link rel="stylesheet" href="../navigation/navigation.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --pine-950:#131F19; --pine-800:#1F3327; --pine-700:#2A4534;
-    --bark-700:#6B4A34; --bark-500:#8A6349;
-    --fog-100:#EFEAE0; --fog-50:#F6F3EC;
-    --amber-500:#C97D3E; --amber-400:#DA9A5E;
-    --moss-400:#8FA07B; --moss-300:#AFBD9F;
-    --ink-900:#1B1B16;
-    --line: rgba(27,27,22,0.14); --line-light: rgba(239,234,224,0.22);
-    --radius-organic: 6px 22px 6px 22px;
-    --shadow-soft: 0 18px 40px -20px rgba(19,31,25,0.45);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0; background:var(--fog-50); color:var(--ink-900); font-family:'Work Sans', sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
-  h1,h2,h3,h4{font-family:'Fraunces', serif; margin:0; font-weight:600; letter-spacing:-0.01em; color:var(--pine-950);}
-  a{color:inherit; text-decoration:none;}
-  ul{margin:0; padding:0; list-style:none;}
-  img{max-width:100%; display:block;}
-  button{font-family:inherit; cursor:pointer;}
-  .eyebrow{font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber-500);}
-  @media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:0.001ms !important;}}
-  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--amber-500); outline-offset:3px;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Location Hotel Mountain Resort</title>
+    <link rel="stylesheet" href="../navigation/navigation.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pine-950: #131f19;
+        --pine-800: #1f3327;
+        --pine-700: #2a4534;
+        --bark-700: #6b4a34;
+        --bark-500: #8a6349;
+        --fog-100: #efeae0;
+        --fog-50: #f6f3ec;
+        --amber-500: #c97d3e;
+        --amber-400: #da9a5e;
+        --moss-400: #8fa07b;
+        --moss-300: #afbd9f;
+        --ink-900: #1b1b16;
+        --line: rgba(27, 27, 22, 0.14);
+        --line-light: rgba(239, 234, 224, 0.22);
+        --radius-organic: 6px 22px 6px 22px;
+        --shadow-soft: 0 18px 40px -20px rgba(19, 31, 25, 0.45);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--fog-50);
+        color: var(--ink-900);
+        font-family: "Work Sans", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Fraunces", serif;
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--pine-950);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--amber-500);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--amber-500);
+        outline-offset: 3px;
+      }
 
+      /* ---------- simple centered page intro (no big photo hero — keeps this page light) ---------- */
+      .page-intro {
+        padding: 150px 32px 50px;
+        text-align: center;
+        background: var(--fog-50);
+      }
+      .page-intro .breadcrumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--bark-500);
+        margin-bottom: 16px;
+      }
+      .page-intro .breadcrumb a:hover {
+        color: var(--amber-500);
+      }
+      .page-intro .breadcrumb .sep {
+        opacity: 0.5;
+      }
+      .page-intro h1 {
+        font-size: clamp(2rem, 4.4vw, 2.9rem);
+        max-width: 20ch;
+        margin: 0 auto;
+      }
+      .page-intro p {
+        margin-top: 14px;
+        color: #4a4a3f;
+        max-width: 52ch;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+      }
 
+      /* ---------- map + info, the main event of this page ---------- */
+      .map-section {
+        padding: 20px 0 70px;
+      }
+      .map-section .inner {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 32px;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 36px;
+        align-items: stretch;
+      }
+      @media (max-width: 920px) {
+        .map-section .inner {
+          grid-template-columns: 1fr;
+        }
+      }
 
+      .location-info {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-organic);
+        padding: 34px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .info-block .info-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--amber-500);
+        margin-bottom: 8px;
+        display: block;
+      }
+      .info-block p,
+      .info-block a {
+        font-size: 0.94rem;
+        color: var(--ink-900);
+      }
+      .info-block .addr {
+        line-height: 1.55;
+      }
 
+      .get-directions-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: var(--radius-organic);
+        font-size: 0.86rem;
+        font-weight: 600;
+        border: none;
+        background: var(--amber-500);
+        color: var(--fog-50);
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+        margin-top: 4px;
+      }
+      .get-directions-btn:hover {
+        background: var(--amber-400);
+        transform: translateY(-1px);
+      }
 
+      .divider {
+        height: 1px;
+        background: var(--line);
+      }
 
+      .landmarks ul {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .landmarks li {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.87rem;
+        color: #4a4a3f;
+      }
+      .landmarks li span:last-child {
+        font-family: "Space Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--bark-700);
+        white-space: nowrap;
+      }
 
+      .map-embed {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-organic);
+        overflow: hidden;
+        min-height: 340px;
+        position: relative;
+      }
+      .map-embed iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 340px;
+        border: 0;
+        display: block;
+      }
 
+      /* ---------- simple "how to get here" strip ---------- */
+      .how-to-get-here {
+        background: var(--fog-100);
+        padding: 64px 0;
+      }
+      .how-to-get-here .inner {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .how-to-get-here .section-head {
+        text-align: center;
+        max-width: 520px;
+        margin: 0 auto 44px;
+      }
+      .how-to-get-here .section-head h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+      }
+      .transport-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      @media (max-width: 760px) {
+        .transport-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .transport-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-organic);
+        padding: 26px;
+        text-align: center;
+      }
+      .transport-card svg {
+        color: var(--amber-500);
+        margin-bottom: 12px;
+      }
+      .transport-card h4 {
+        font-size: 1rem;
+      }
+      .transport-card p {
+        margin-top: 8px;
+        font-size: 0.87rem;
+        color: #4a4a3f;
+      }
 
+      .location-cta {
+        margin: 70px 32px;
+        padding: 52px 44px;
+        background: var(--pine-950);
+        color: var(--fog-100);
+        border-radius: var(--radius-organic);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+        max-width: 1236px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .location-cta h3 {
+        color: var(--fog-100);
+        font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+        max-width: 22ch;
+      }
+      .location-cta p {
+        margin-top: 10px;
+        opacity: 0.78;
+        max-width: 44ch;
+        font-size: 0.9rem;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: var(--radius-organic);
+        font-size: 0.82rem;
+        font-weight: 600;
+        border: none;
+        background: var(--amber-500);
+        color: var(--fog-50);
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+      .btn-primary:hover {
+        background: var(--amber-400);
+        transform: translateY(-1px);
+      }
 
-  /* ---------- simple centered page intro (no big photo hero — keeps this page light) ---------- */
-  .page-intro{
-    padding:150px 32px 50px;
-    text-align:center;
-    background:var(--fog-50);
-  }
-  .page-intro .breadcrumb{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.06em;
-    text-transform:uppercase; color:var(--bark-500); margin-bottom:16px;
-  }
-  .page-intro .breadcrumb a:hover{color:var(--amber-500);}
-  .page-intro .breadcrumb .sep{opacity:0.5;}
-  .page-intro h1{font-size:clamp(2rem, 4.4vw, 2.9rem); max-width:20ch; margin:0 auto;}
-  .page-intro p{margin-top:14px; color:#4a4a3f; max-width:52ch; margin-left:auto; margin-right:auto; font-size:1rem;}
+      footer {
+        background: var(--bark-700);
+        color: var(--fog-100);
+        padding: 80px 0 28px;
+      }
+      .footer-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 32px;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+        gap: 44px;
+      }
+      @media (max-width: 880px) {
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 520px) {
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+      .footer-brand .logo-text {
+        color: var(--fog-100);
+      }
+      .footer-brand p {
+        margin-top: 16px;
+        opacity: 0.8;
+        font-size: 0.9rem;
+        max-width: 32ch;
+      }
+      .footer-social {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .footer-social a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--line-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease;
+      }
+      .footer-social a:hover {
+        background: rgba(239, 234, 224, 0.14);
+      }
+      .footer-col h4 {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--amber-400);
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+      .footer-col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .footer-col a {
+        font-size: 0.9rem;
+        opacity: 0.85;
+      }
+      .footer-col a:hover {
+        opacity: 1;
+        color: var(--amber-400);
+      }
+      .footer-newsletter p {
+        font-size: 0.88rem;
+        opacity: 0.82;
+        margin-bottom: 16px;
+      }
+      .newsletter-form {
+        display: flex;
+        border-radius: var(--radius-organic);
+        overflow: hidden;
+        border: 1px solid var(--line-light);
+      }
+      .newsletter-form input {
+        flex: 1;
+        border: none;
+        background: rgba(239, 234, 224, 0.08);
+        padding: 12px 14px;
+        color: var(--fog-100);
+        font-size: 0.86rem;
+      }
+      .newsletter-form input::placeholder {
+        color: rgba(239, 234, 224, 0.5);
+      }
+      .newsletter-form button {
+        border: none;
+        background: var(--amber-500);
+        color: var(--fog-50);
+        padding: 0 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+      .newsletter-form button:hover {
+        background: var(--amber-400);
+      }
+      .footer-bottom {
+        max-width: 1400px;
+        margin: 56px auto 0;
+        padding: 22px 32px 0;
+        border-top: 1px solid var(--line-light);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="navigation"></div>
+    </header>
 
-  /* ---------- map + info, the main event of this page ---------- */
-  .map-section{padding:20px 0 70px;}
-  .map-section .inner{
-    max-width:1300px; margin:0 auto; padding:0 32px;
-    display:grid; grid-template-columns:1fr 1.3fr; gap:36px; align-items:stretch;
-  }
-  @media (max-width:920px){ .map-section .inner{grid-template-columns:1fr;} }
+    <!-- ============================== SIMPLE INTRO — no photo hero, keeps this page light ============================== -->
+    <section class="page-intro">
+      <h1>Easy to find, once you know the way.</h1>
+      <p>
+        We're tucked into the Hotel Mountain Resort Highlands — here's exactly
+        where, and the easiest way to reach us.
+      </p>
+    </section>
 
-  .location-info{
-    background:#fff; border:1px solid var(--line); border-radius:var(--radius-organic);
-    padding:34px; display:flex; flex-direction:column; gap:22px;
-  }
-  .info-block .info-label{
-    font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--amber-500); margin-bottom:8px; display:block;
-  }
-  .info-block p, .info-block a{font-size:0.94rem; color:var(--ink-900);}
-  .info-block .addr{line-height:1.55;}
+    <!-- ============================== MAP + INFO ============================== -->
+    <section class="map-section">
+      <div class="inner">
+        <div class="location-info">
+          <div class="info-block">
+            <span class="info-label">Address</span>
+            <p class="addr">
+              Sitio Mabaang, Barangay Bamban,<br />Hotel Mountain Resort,<br />Philippines
+            </p>
+          </div>
 
-  .get-directions-btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:13px 22px; border-radius:var(--radius-organic);
-    font-size:0.86rem; font-weight:600; border:none;
-    background:var(--amber-500); color:var(--fog-50);
-    transition:background .2s ease, transform .2s ease;
-    margin-top:4px;
-  }
-  .get-directions-btn:hover{background:var(--amber-400); transform:translateY(-1px);}
+          <div class="divider"></div>
 
-  .divider{height:1px; background:var(--line);}
+          <div class="info-block">
+            <span class="info-label">Phone</span>
+            <p><a href="tel:+639234567890">+63 923 456 7890</a></p>
+          </div>
 
-  .landmarks ul{display:flex; flex-direction:column; gap:9px;}
-  .landmarks li{display:flex; justify-content:space-between; font-size:0.87rem; color:#4a4a3f;}
-  .landmarks li span:last-child{font-family:'Space Mono', monospace; font-size:0.78rem; color:var(--bark-700); white-space:nowrap;}
+          <div class="info-block">
+            <span class="info-label">Email</span>
+            <p>
+              <a href="mailto:stay@Hotel Mountain Resort.com"
+                >stay@Hotel Mountain Resort.com</a
+              >
+            </p>
+          </div>
 
-  .map-embed{
-    border:1px solid var(--line); border-radius:var(--radius-organic);
-    overflow:hidden; min-height:340px; position:relative;
-  }
-  .map-embed iframe{width:100%; height:100%; min-height:340px; border:0; display:block;}
+          <a
+            class="get-directions-btn"
+            href="https://www.google.com/maps/dir/?api=1&destination=Hotel Mountain Resort+Mountain+Resort"
+            target="_blank"
+            rel="noopener"
+          >
+            Get Directions
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
 
-  /* ---------- simple "how to get here" strip ---------- */
-  .how-to-get-here{background:var(--fog-100); padding:64px 0;}
-  .how-to-get-here .inner{max-width:1300px; margin:0 auto; padding:0 32px;}
-  .how-to-get-here .section-head{text-align:center; max-width:520px; margin:0 auto 44px;}
-  .how-to-get-here .section-head h2{font-size:clamp(1.5rem, 2.6vw, 2rem);}
-  .transport-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
-  @media (max-width:760px){ .transport-grid{grid-template-columns:1fr;} }
-  .transport-card{
-    background:#fff; border:1px solid var(--line); border-radius:var(--radius-organic);
-    padding:26px; text-align:center;
-  }
-  .transport-card svg{color:var(--amber-500); margin-bottom:12px;}
-  .transport-card h4{font-size:1rem;}
-  .transport-card p{margin-top:8px; font-size:0.87rem; color:#4a4a3f;}
+          <div class="divider"></div>
 
-  .location-cta{
-    margin:70px 32px; padding:52px 44px; background:var(--pine-950); color:var(--fog-100);
-    border-radius:var(--radius-organic); display:flex; align-items:center; justify-content:space-between;
-    gap:28px; flex-wrap:wrap; max-width:1236px; margin-left:auto; margin-right:auto;
-  }
-  .location-cta h3{color:var(--fog-100); font-size:clamp(1.4rem, 2.4vw, 1.9rem); max-width:22ch;}
-  .location-cta p{margin-top:10px; opacity:0.78; max-width:44ch; font-size:0.9rem;}
-  .btn-primary{display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:var(--radius-organic); font-size:0.82rem; font-weight:600; border:none; background:var(--amber-500); color:var(--fog-50); transition:background .2s ease, transform .2s ease;}
-  .btn-primary:hover{background:var(--amber-400); transform:translateY(-1px);}
+          <div class="info-block landmarks">
+            <span class="info-label">Nearby landmarks</span>
+            <ul>
+              <li><span>Tagkawayan Public Market</span><span>6.5 km</span></li>
+              <li><span>P.O Bus Terminal</span><span>6 km</span></li>
+              <li><span>Bamban High School</span><span>1 km</span></li>
+              <li><span>Nearest gas station</span><span>5 km</span></li>
+            </ul>
+          </div>
+        </div>
 
-  footer{background:var(--bark-700); color:var(--fog-100); padding:80px 0 28px;}
-  .footer-inner{max-width:1400px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1.3fr 1fr 1fr 1.2fr; gap:44px;}
-  @media (max-width:880px){ .footer-inner{grid-template-columns:1fr 1fr;} }
-  @media (max-width:520px){ .footer-inner{grid-template-columns:1fr;} }
-  .footer-brand .logo-text{color:var(--fog-100);}
-  .footer-brand p{margin-top:16px; opacity:0.8; font-size:0.9rem; max-width:32ch;}
-  .footer-social{display:flex; gap:12px; margin-top:20px;}
-  .footer-social a{width:38px; height:38px; border-radius:50%; border:1px solid var(--line-light); display:flex; align-items:center; justify-content:center; transition:background .2s ease;}
-  .footer-social a:hover{background:rgba(239,234,224,0.14);}
-  .footer-col h4{font-family:'Space Mono', monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber-400); font-weight:700; margin-bottom:18px;}
-  .footer-col ul{display:flex; flex-direction:column; gap:11px;}
-  .footer-col a{font-size:0.9rem; opacity:0.85;}
-  .footer-col a:hover{opacity:1; color:var(--amber-400);}
-  .footer-newsletter p{font-size:0.88rem; opacity:0.82; margin-bottom:16px;}
-  .newsletter-form{display:flex; border-radius:var(--radius-organic); overflow:hidden; border:1px solid var(--line-light);}
-  .newsletter-form input{flex:1; border:none; background:rgba(239,234,224,0.08); padding:12px 14px; color:var(--fog-100); font-size:0.86rem;}
-  .newsletter-form input::placeholder{color:rgba(239,234,224,0.5);}
-  .newsletter-form button{border:none; background:var(--amber-500); color:var(--fog-50); padding:0 20px; font-size:0.82rem; font-weight:600;}
-  .newsletter-form button:hover{background:var(--amber-400);}
-  .footer-bottom{max-width:1400px; margin:56px auto 0; padding:22px 32px 0; border-top:1px solid var(--line-light); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.04em; opacity:0.7;}
-</style>
-</head>
-<body>
-
-<header>
-  <div id="navigation"></div>
-</header>
-
-<!-- ============================== SIMPLE INTRO — no photo hero, keeps this page light ============================== -->
-<section class="page-intro">
-  <h1>Easy to find, once you know the way.</h1>
-  <p>We're tucked into the Gastadores Highlands — here's exactly where, and the easiest way to reach us.</p>
-</section>
-
-<!-- ============================== MAP + INFO ============================== -->
-<section class="map-section">
-  <div class="inner">
-
-    <div class="location-info">
-      <div class="info-block">
-        <span class="info-label">Address</span>
-        <p class="addr">Sitio Mabaang, Barangay Bamban,<br>Gastadores Resort,<br>Philippines</p>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="info-block">
-        <span class="info-label">Phone</span>
-        <p><a href="tel:+639234567890">+63 923 456 7890</a></p>
-      </div>
-
-      <div class="info-block">
-        <span class="info-label">Email</span>
-        <p><a href="mailto:stay@gastadoresresort.com">stay@gastadoresresort.com</a></p>
-      </div>
-
-      <a class="get-directions-btn" href="https://www.google.com/maps/dir/?api=1&destination=Gastadores+Mountain+Resort" target="_blank" rel="noopener">
-        Get Directions
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-
-      <div class="divider"></div>
-
-      <div class="info-block landmarks">
-        <span class="info-label">Nearby landmarks</span>
-        <ul>
-          <li><span>Tagkawayan Public Market</span><span>6.5 km</span></li>
-          <li><span>P.O Bus Terminal</span><span>6 km</span></li>
-          <li><span>Bamban High School</span><span>1 km</span></li>
-          <li><span>Nearest gas station</span><span>5 km</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="map-embed">
-      <!-- Free Google Maps embed, no API key needed. Swap the query in the src URL
+        <div class="map-embed">
+          <!-- Free Google Maps embed, no API key needed. Swap the query in the src URL
            for your resort's exact address or Google Maps place name once available. -->
-      <iframe
-        src="https://www.google.com/maps?q=Gastadores+Mountain+Resort,+Philippines&output=embed"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Map showing the location of Gastadores Mountain Resort">
-      </iframe>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================== HOW TO GET HERE ============================== -->
-<section class="how-to-get-here">
-  <div class="inner">
-    <div class="section-head">
-      <p class="eyebrow">Getting here</p>
-      <h2 style="margin-top:12px;">Three easy ways to reach the mountain resort.</h2>
-    </div>
-    <div class="transport-grid">
-      <div class="transport-card">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17h14M5 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 13l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 13"/></svg>
-        <h4>By Car</h4>
-        <p>About a 20-minutes drive from the Mcdonals Tagkawayan. Follow the highland road past Mcdonald — signage begins 20 m out.</p>
+          <iframe
+            src="https://www.google.com/maps?q=Hotel Mountain Resort+Mountain+Resort,+Philippines&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing the location of Hotel Mountain Resort"
+          >
+          </iframe>
+        </div>
       </div>
-      <div class="transport-card">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M4 12h16M8 20l-1 2M16 20l1 2"/></svg>
-        <h4>By Bus</h4>
-        <p>Regular trips to Highlands Bus Terminal. From there, it's a short 12 km tricycle or van ride to the resort.</p>
+    </section>
+
+    <!-- ============================== HOW TO GET HERE ============================== -->
+    <section class="how-to-get-here">
+      <div class="inner">
+        <div class="section-head">
+          <p class="eyebrow">Getting here</p>
+          <h2 style="margin-top: 12px">
+            Three easy ways to reach the mountain resort.
+          </h2>
+        </div>
+        <div class="transport-grid">
+          <div class="transport-card">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path
+                d="M5 17h14M5 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 13l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 13"
+              />
+            </svg>
+            <h4>By Car</h4>
+            <p>
+              About a 20-minutes drive from the Mcdonals Tagkawayan. Follow the
+              highland road past Mcdonald — signage begins 20 m out.
+            </p>
+          </div>
+          <div class="transport-card">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <rect x="4" y="4" width="16" height="14" rx="2" />
+              <path d="M4 12h16M8 20l-1 2M16 20l1 2" />
+            </svg>
+            <h4>By Bus</h4>
+            <p>
+              Regular trips to Highlands Bus Terminal. From there, it's a short
+              12 km tricycle or van ride to the resort.
+            </p>
+          </div>
+          <div class="transport-card">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path d="M2 16l20-8-8 20-2-8-8-2z" />
+            </svg>
+            <h4>Pick-up Service</h4>
+            <p>
+              Let us know your arrival time and we can arrange a pick-up from
+              the nearest terminal or landmark.
+            </p>
+          </div>
+        </div>
       </div>
-      <div class="transport-card">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 16l20-8-8 20-2-8-8-2z"/></svg>
-        <h4>Pick-up Service</h4>
-        <p>Let us know your arrival time and we can arrange a pick-up from the nearest terminal or landmark.</p>
+    </section>
+
+    <div class="location-cta">
+      <div>
+        <h3>Still not sure how to get here?</h3>
+        <p>
+          Send us your starting point and we'll walk you through the easiest
+          route.
+        </p>
       </div>
+      <a href="../book.html" class="btn-primary"
+        >Ask Us
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" /></svg
+      ></a>
     </div>
-  </div>
-</section>
 
-<div class="location-cta">
-  <div>
-    <h3>Still not sure how to get here?</h3>
-    <p>Send us your starting point and we'll walk you through the easiest route.</p>
-  </div>
-  <a href="../book.html" class="btn-primary">Ask Us <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
-
-<footer id="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="index.html" class="logo" style="color:var(--fog-100);">
-        <span class="logo-mark" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="19" stroke="#DA9A5E" stroke-width="1"/>
-            <path d="M6 27L15 13L20 20L24 14L34 27" stroke="#EFEAE0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
-            <circle cx="27" cy="11" r="3" fill="#DA9A5E"/>
-          </svg>
-        </span>
-        <span class="logo-text">Gastadores<small>Mountain Resort</small></span>
-      </a>
-      <p>Sitio Mabaang, Barangay Bamban, Gastadores Resort, Philippines</p>
-      <div class="footer-social">
-        <a href="https://facebook.com/gastadoresresort" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
-        <a href="mailto:stay@gastadoresresort.com" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color: var(--fog-100)">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="19"
+                  stroke="#DA9A5E"
+                  stroke-width="1"
+                />
+                <path
+                  d="M6 27L15 13L20 20L24 14L34 27"
+                  stroke="#EFEAE0"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+                <circle cx="27" cy="11" r="3" fill="#DA9A5E" />
+              </svg>
+            </span>
+            <span class="logo-text">Hotel<small>Mountain Resort</small></span>
+          </a>
+          <p>
+            Sitio Mabaang, Barangay Bamban, Hotel Mountain Resort, Philippines
+          </p>
+          <div class="footer-social">
+            <a
+              href="https://facebook.com/Hotel Mountain Resort"
+              aria-label="Facebook"
+              ><svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path
+                  d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"
+                /></svg
+            ></a>
+            <a href="mailto:stay@Hotel Mountain Resort.com" aria-label="Email"
+              ><svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" /></svg
+            ></a>
+          </div>
+          <p style="margin-top: 18px; font-size: 0.85rem">+63 923 456 7890</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/policies.html">About Us</a></li>
+            <li><a href="/Header/activities.html">Activities</a></li>
+            <li><a href="/Header/location.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="/policies.html#faq">FAQs</a></li>
+            <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+            <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h4>Stay in touch</h4>
+          <p>Get seasonal offers and mountain updates in your inbox.</p>
+          <form class="newsletter-form" aria-label="Newsletter signup">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              required
+            /><button type="submit">Send</button>
+          </form>
+        </div>
       </div>
-      <p style="margin-top:18px; font-size:0.85rem;">+63 923 456 7890</p>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <ul><li><a href="/policies.html">About Us</a></li><li><a href="/Header/activities.html">Activities</a></li><li><a href="/Header/location.html">Contact Us</a></li></ul>
-    </div>
-    <div class="footer-col">
-      <h4>Help</h4>
-      <ul><li><a href="/policies.html#faq">FAQs</a></li><li><a href="/policies.html#privacy">Privacy Policy</a></li><li><a href="/policies.html#terms">Terms &amp; Conditions</a></li></ul>
-    </div>
-    <div class="footer-col footer-newsletter">
-      <h4>Stay in touch</h4>
-      <p>Get seasonal offers and mountain updates in your inbox.</p>
-      <form class="newsletter-form" aria-label="Newsletter signup"><input type="email" placeholder="Enter your email" required><button type="submit">Send</button></form>
-    </div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 Gastadores Mountain Resort. All rights reserved.</span><span>Designed for slow mornings and mountain air.</span></div>
-</footer>
+      <div class="footer-bottom">
+        <span>© 2026 Hotel Mountain Resort. All rights reserved.</span
+        ><span>Designed for slow mornings and mountain air.</span>
+      </div>
+    </footer>
 
-<script src="../navigation/navigation.js"></script>
-
-</body>
+    <script src="../navigation/navigation.js"></script>
+  </body>
 </html>
