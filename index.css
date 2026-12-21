@@ -1,10 +1,3 @@
-    /* ============================================================
-     GASTADORES MOUNTAIN RESORT — design tokens
-     Palette:  --pine-950 deep pine / --pine-800 forest / --bark-700 timber
-               --fog-100 parchment fog / --amber-500 firelight / --moss-400 sage
-     Type:     Fraunces (display) · Work Sans (body) · Space Mono (trail labels)
-     Signature: carved trail-marker numbering + topographic contour texture
-     ============================================================ */
   :root{
     --pine-950:#131F19;
     --pine-800:#1F3327;
